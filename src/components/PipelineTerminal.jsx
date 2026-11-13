@@ -47,7 +47,7 @@ pyvirseq consensus \\
   --min-var-freq 0.05 \\
   --call-indels \\
   --threads 16 \\
-  --slurm-partition adrdl_hpc \\
+  --slurm-partition compute_hpc \\
   --output ./ampv_consensus_assembly.fasta`,
     outputs: [
       "ampv_consensus_assembly.fasta (validated full-length CDS)",
@@ -128,7 +128,7 @@ export default function PipelineTerminal() {
             Production Pipelines &amp; Command-Line Tools
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Containerized Nextflow DSL2 workflows and open Python packages built for high-throughput diagnostic clusters.
+            Containerized Nextflow DSL2 workflows and open Python packages built for local workstations, containers, and HPC clusters.
           </p>
         </div>
 

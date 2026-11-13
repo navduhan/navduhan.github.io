@@ -11,7 +11,7 @@
   --saffron-tricolor: #ff671f;
   --green-tricolor: #138808;
   --emerald-accent: #059669;
-  
+
   --canvas-bg: #f3f8fd;
   --text-main: #0f172a;
   --text-muted: #475569;
@@ -19,10 +19,13 @@
 
 body {
   background-color: var(--canvas-bg);
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(14, 165, 233, 0.10) 0px, transparent 50%),
-    radial-gradient(at 85% 20%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 60%, rgba(59, 130, 246, 0.06) 0px, transparent 60%);
+  background-image:
+    radial-gradient(at 12% 12%, rgba(14, 165, 233, 0.11) 0px, transparent 50%),
+    radial-gradient(at 88% 18%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 65%, rgba(59, 130, 246, 0.06) 0px, transparent 60%),
+    linear-gradient(to right, rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   background-attachment: fixed;
   color: var(--text-main);
   min-height: 100vh;
@@ -47,33 +50,36 @@ body {
 }
 
 .banner-gradient {
-  background: linear-gradient(135deg, #07192f 0%, #0c335e 50%, #0284c7 100%);
-  box-shadow: 0 15px 35px -10px rgba(2, 132, 199, 0.35);
+  background: linear-gradient(135deg, #07192f 0%, #0c335e 52%, #0284c7 100%);
+  box-shadow: 0 18px 40px -12px rgba(2, 132, 199, 0.35);
 }
 
 .card-colorful {
-  background: #ffffff;
-  border: 1px solid rgba(186, 230, 253, 0.65);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(186, 230, 253, 0.72);
   border-radius: 20px;
   box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
 }
 
 .card-colorful:hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 40px -12px rgba(2, 132, 199, 0.18), 0 8px 16px -2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 20px 40px -12px rgba(2, 132, 199, 0.17), 0 8px 16px -2px rgba(15, 23, 42, 0.04);
   border-color: rgba(56, 189, 248, 0.85);
 }
 
 .nav-link {
   color: #475569;
-  font-size: 14.5px;
+  font-size: 13.75px;
   font-weight: 500;
-  padding: 8px 4px;
+  padding: 8px 3px;
   position: relative;
   transition: color 0.15s ease;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -101,18 +107,19 @@ body {
   color: #ffffff;
   font-weight: 600;
   border-radius: 10px;
-  padding: 9px 20px;
-  box-shadow: 0 4px 14px 0 rgba(2, 132, 199, 0.35);
+  padding: 9px 18px;
+  box-shadow: 0 4px 14px 0 rgba(2, 132, 199, 0.32);
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .btn-gradient:hover {
   background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
-  box-shadow: 0 6px 20px 0 rgba(2, 132, 199, 0.5);
+  box-shadow: 0 6px 20px 0 rgba(2, 132, 199, 0.48);
   transform: translateY(-1px);
 }
 
@@ -134,4 +141,12 @@ body {
   background: linear-gradient(135deg, #e65100 0%, #ff671f 100%);
   box-shadow: 0 8px 24px -2px rgba(255, 103, 31, 0.5);
   transform: translateY(-1px);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
 }

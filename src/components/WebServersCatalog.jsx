@@ -31,7 +31,7 @@ export default function WebServersCatalog({ webServers }) {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-cyan-400/20 text-cyan-200 text-xs font-mono font-bold">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            GLOBAL REACH &bull; GA4 VERIFIED
+            GLOBAL REACH &bull; GA4 VERIFIED (THROUGH JULY 2026)
           </div>
           <h3 className="text-2xl font-display font-bold text-white">
             19 Deployed Web Platforms &bull; 24,000+ Researchers

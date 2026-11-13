@@ -114,7 +114,7 @@ export default function BlogClient({ articles }) {
         <span>
           Showing <strong className="text-sky-800 font-mono-nums">{filtered.length}</strong> of {articles.length} in-depth technical guides
         </span>
-        <span className="text-[11px] text-slate-400">Written from Diagnostic &amp; HPC Practice</span>
+        <span className="text-[11px] text-slate-400">Written from Computational Biology &amp; HPC Practice</span>
       </div>
 
       {/* Articles Grid */}

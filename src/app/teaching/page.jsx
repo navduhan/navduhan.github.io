@@ -1,8 +1,9 @@
 import teaching from "@/data/teaching.json";
 
 export const metadata = {
-  title: "Teaching & Mentoring — Dr. Naveen Duhan",
-  description: "University courses taught at Utah State University and Punjab Agricultural University, hands-on workshops in NGS and machine learning, and computational biology mentoring philosophy.",
+  title: "Teaching, Mentoring & Service — Dr. Naveen Duhan",
+  description:
+    "University courses taught at Utah State University and Punjab Agricultural University, ICAR national curriculum design, hands-on bioinformatics workshops, mentoring, and peer-review service.",
 };
 
 export default function TeachingPage() {
@@ -12,15 +13,15 @@ export default function TeachingPage() {
       <div className="space-y-4 border-b border-sky-100 pb-8">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
           <span className="w-2.5 h-1 rounded bg-sky-500" />
-          Pedagogical Record &bull; University Courses &bull; Specialized Workshops
+          Pedagogical Record &bull; University Courses &bull; Mentorship &amp; Academic Service
         </div>
         <h1 className="text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
-          Teaching, Coursework &amp; Mentoring
+          Teaching, Mentoring &amp; Service
         </h1>
         <p className="text-base md:text-lg text-slate-600 max-w-4xl leading-relaxed">
-          I am committed to equipping life scientists with computational autonomy, command-line confidence, and
-          rigorous algorithmic reasoning. My instructional career spans formal graduate and undergraduate university
-          courses, intensive hands-on workshops, and individualized research mentorship.
+          I equip undergraduate, graduate, and postdoctoral researchers with computational autonomy, reproducible
+          command-line skills, and critical evaluation of biological models—spanning formal university curricula,
+          national degree design, hands-on workshops, and individualized research mentorship.
         </p>
       </div>
 
@@ -61,14 +62,14 @@ export default function TeachingPage() {
         <div className="space-y-2 border-b border-sky-100 pb-4">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
             <span className="w-2 h-2 rounded-full bg-[#138808]" />
-            Formal University Curricula (7 Courses)
+            Formal University Curricula ({teaching.courses.length} Courses)
           </div>
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900">
             University Courses &amp; Teaching Experience
           </h2>
           <p className="text-slate-600 text-sm max-w-3xl">
-            Instructional record across Utah State University and Punjab Agricultural University, spanning graduate
-            and undergraduate lecture courses, computational laboratory sessions, and curriculum revision.
+            Instructional record across Utah State University and Punjab Agricultural University, spanning graduate and
+            undergraduate lecture courses, computational laboratory sessions, and assessment design.
           </p>
         </div>
 
@@ -136,7 +137,7 @@ export default function TeachingPage() {
         <section className="card-colorful p-6 md:p-8 bg-gradient-to-r from-emerald-50/70 via-sky-50/40 to-white border-l-6 border-l-emerald-600 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="px-2.5 py-0.5 rounded font-mono text-xs font-bold bg-emerald-100 text-emerald-800">
-              National Curriculum Development
+              National Curriculum Development &amp; Teaching Manual
             </span>
             <span className="text-xs font-mono text-slate-500 font-medium">
               {teaching.curriculumDevelopment.period}
@@ -159,14 +160,14 @@ export default function TeachingPage() {
         <div className="space-y-2 border-b border-sky-100 pb-4">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-cyan-800">
             <span className="w-2 h-2 rounded-full bg-cyan-500" />
-            Practical Workshops &bull; Workforce Development
+            Practical Workshops &bull; Computational Capacity Building
           </div>
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900">
             Hands-On Technical Workshops
           </h2>
           <p className="text-slate-600 text-sm max-w-3xl">
-            Intensive boot camps designed to transition experimental researchers and veterinary diagnosticians into
-            confident computational practitioners.
+            Small-group and laboratory training modules designed to transition experimental biologists, students, and
+            interdisciplinary scientists into confident computational practitioners.
           </p>
         </div>
 
@@ -208,8 +209,8 @@ export default function TeachingPage() {
             Longitudinal Research Mentorship
           </h2>
           <p className="text-slate-300 text-sm max-w-3xl leading-relaxed">
-            I prioritize structured, evidence-based mentorship that fosters independent intellectual ownership,
-            first-author publications, and lasting career progression.
+            Structured mentorship across undergraduate, M.S., Ph.D., and postdoctoral career stages emphasizing
+            reproducible code, sound experimental design, and scholarly authorship.
           </p>
         </div>
 
@@ -229,6 +230,73 @@ export default function TeachingPage() {
           ))}
         </div>
       </section>
+
+      {/* SECTION 5: ACADEMIC LEADERSHIP, PEER REVIEW & SERVICE */}
+      {teaching.service && (
+        <section className="space-y-6">
+          <div className="space-y-2 border-b border-sky-100 pb-4">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
+              <span className="w-2 h-2 rounded-full bg-[#ff671f]" />
+              Academic Leadership &bull; Scientific Peer Review &bull; Invited Outreach
+            </div>
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900">
+              Peer Review, Committee Service &amp; Academic Leadership
+            </h2>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+            {/* Journals Reviewed */}
+            <div className="lg:col-span-5 card-colorful p-7 space-y-4">
+              <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+                <h3 className="font-display font-bold text-slate-900 text-lg">
+                  Ad Hoc Journal Peer Review
+                </h3>
+                <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-mono font-bold">
+                  {teaching.service.journalsReviewed.length} Journals
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {teaching.service.journalsReviewed.map((journal) => (
+                  <span
+                    key={journal}
+                    className="px-3 py-1.5 rounded-lg bg-slate-50 border border-sky-100 text-xs font-medium text-slate-800 italic"
+                  >
+                    {journal}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Leadership & Service Roles */}
+            <div className="lg:col-span-7 card-colorful p-7 space-y-4">
+              <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+                <h3 className="font-display font-bold text-slate-900 text-lg">
+                  Leadership, Grant Review &amp; Invited Lectures
+                </h3>
+                <span className="text-xs font-mono text-slate-400">2013 – Present</span>
+              </div>
+              <div className="space-y-3">
+                {teaching.service.roles.map((role, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div className="font-display font-bold text-slate-900 text-sm">
+                        {role.title}
+                      </div>
+                      <div className="text-xs text-slate-500 font-mono">{role.org}</div>
+                    </div>
+                    <span className="text-xs font-mono font-semibold text-sky-800 bg-white px-2.5 py-0.5 rounded border border-sky-100 shrink-0">
+                      {role.period}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

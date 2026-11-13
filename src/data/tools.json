@@ -2,102 +2,114 @@
   "packages": [
     {
       "name": "MetaNextViro",
-      "version": "v1.2.0",
+      "version": "Nextflow DSL2",
       "type": "Workflow Pipeline",
-      "stack": "Nextflow DSL2 • Docker • Singularity • Slurm",
-      "summary": "Modular Nextflow pipeline for virus identification and metagenomic analysis, including de novo assembly, taxonomic classification, viral genome quality assessment, coverage analysis, and interactive reporting across local, containerized, and HPC environments.",
+      "stack": "Nextflow DSL2 • Docker • Singularity • SLURM",
+      "summary": "Modular Nextflow pipeline for virus identification and metagenomic analysis, including assembly, taxonomic classification, viral genome quality assessment, coverage analysis, and interactive reporting across local, containerized, and HPC environments.",
       "github": "https://github.com/navduhan/metanextviro",
-      "doi": "10.5281/zenodo.metanextviro"
+      "doi": null
     },
     {
       "name": "PyVirSeq",
-      "version": "v0.9.4",
+      "version": "Python CLI",
       "type": "Python Package & CLI",
-      "stack": "Python 3.10+ • Biopython • Click • PyPI • Slurm",
-      "summary": "Production CLI parser for viral read classification, reference-guided consensus generation, amplicon sequencing, genome reconstruction, and open-ended virome discovery with local and SLURM execution support.",
+      "stack": "Python • Biopython • Amplicon & Virome • SLURM",
+      "summary": "Python package for viral read classification, reference-guided consensus generation, amplicon sequencing, genome reconstruction, and open-ended virome discovery, with local and SLURM execution support.",
       "github": "https://github.com/navduhan/pyvirseq",
       "doi": "10.3389/fcimb.2026.1882507"
     },
     {
+      "name": "SegVira",
+      "version": "In Development",
+      "type": "Segmented Viral Genomics",
+      "stack": "Python • Consensus Assembly • Variant Reporting",
+      "summary": "Python package in active development for assembly and sequence analysis of segmented RNA viruses, featuring read-supported consensus generation, sequence quality assessment, and coverage and variant reporting.",
+      "github": "https://github.com/navduhan",
+      "doi": null
+    },
+    {
       "name": "PRGminer",
       "version": "v1.0.0",
-      "type": "Genomics Classifier",
-      "stack": "Python • Deep Neural Networks • HMMER",
-      "summary": "Deep learning package for predicting and classifying plant resistance genes into eight functional categories; also deployed as an interactive web server at kaabil.net/prgminer.",
+      "type": "Deep Learning Classifier",
+      "stack": "Python • Deep Neural Networks • Web Server",
+      "summary": "Deep learning Python package for predicting and classifying plant resistance genes into eight functional categories from protein sequences; also deployed as an interactive web server at kaabil.net/prgminer.",
       "github": "https://github.com/navduhan/PRGminer",
-      "doi": "10.1016/j.cpb.2020.100171"
+      "doi": "10.3389/fpls.2025.1411525",
+      "webserver": "https://kaabil.net/prgminer"
     },
     {
       "name": "CodonAdaptPy",
-      "version": "v0.8.2",
-      "type": "Sequence Analysis",
-      "stack": "Python • NumPy • SciPy",
+      "version": "Python Package",
+      "type": "Molecular Evolution",
+      "stack": "Python • Codon Usage • Phylogenetics • SciPy",
       "summary": "Python package for coding-sequence validation, codon-usage and host-adaptation analysis, molecular-evolution diagnostics, phylogenetics, and constrained codon optimization.",
       "github": "https://github.com/navduhan/CodonAdaptPy",
-      "doi": "10.5281/zenodo.codonadapt"
+      "doi": null
     },
     {
       "name": "miPyRNA",
-      "version": "v1.0.2",
-      "type": "Small RNA Suite",
-      "stack": "Python • Bowtie • ViennaRNA",
-      "summary": "Automated python package for small RNA sequencing data analysis, novel microRNA discovery, and target site prediction. Adopted by 100+ research groups worldwide.",
+      "version": "Python Suite",
+      "type": "Small RNA Analysis",
+      "stack": "Python • Bowtie • ViennaRNA • 100+ Users",
+      "summary": "Automated Python package for small RNA sequencing data analysis, novel microRNA discovery, quantification, and target prediction. Used by 100+ researchers worldwide.",
       "github": "https://github.com/navduhan/mipyrna",
-      "doi": "10.1016/j.compbiomed.2022.105432"
+      "doi": null
     },
     {
       "name": "SNVguru",
-      "version": "v1.1.0",
-      "type": "Genomics Tool",
-      "stack": "Python • Pandas • Cython",
-      "summary": "Automated python package for single nucleotide variation (SNV) interpretation, analyzing codon bias, secondary structure effects, and splice alterations. Adopted by 50+ research groups.",
+      "version": "Python Package",
+      "type": "Variant Analysis",
+      "stack": "Python • Variant Annotation • 50+ Groups",
+      "summary": "Automated Python package for single nucleotide variation (SNV) detection and functional annotation across genomic datasets. Adopted by 50+ research groups worldwide.",
       "github": "https://github.com/usubioinfo/snvguru",
-      "doi": "10.1186/s12859-021-04288-w"
+      "doi": null
     },
     {
       "name": "pySeqRNA",
-      "version": "v1.0.8",
-      "type": "Transcriptomics Tool",
-      "stack": "Python • STAR • DESeq2 • Matplotlib",
-      "summary": "Complete automated package for next-generation RNA sequencing data analysis from quality control to differential gene expression. Complete documentation website with 500+ users.",
+      "version": "Python Package",
+      "type": "Transcriptomics Suite",
+      "stack": "Python • STAR • DESeq2 • 500+ Users",
+      "summary": "Automated end-to-end Python package for next-generation RNA sequencing data analysis from quality control and alignment to differential expression and pathway enrichment, with full documentation used by 500+ users.",
       "github": "https://github.com/navduhan/pyseqrna",
-      "doi": "10.1016/j.csbj.2021.08.012"
+      "doi": "10.7490/f1000research.1118314.1"
     },
     {
       "name": "MINpred v1.0.0",
       "version": "v1.0.0",
       "type": "Deep Learning / Zenodo",
-      "stack": "Python • TensorFlow Lite • Zenodo DOI",
+      "stack": "Python • TensorFlow Lite • Checksummed Zenodo Models",
       "summary": "Alignment-free, four-phase deep learning package for ten-class nitrogen mineralization enzyme and EC prediction, using checksum-verified TFLite models archived on Zenodo.",
       "github": "https://github.com/usubioinfo/minpred",
-      "doi": "10.5281/zenodo.21897103"
+      "doi": "10.5281/zenodo.21897103",
+      "webserver": "https://kaabil.net/minpred"
     },
     {
       "name": "deepNEC 2.0",
       "version": "v2.0.2",
       "type": "Protein Language Model",
-      "stack": "Python • PyTorch • ReadTheDocs",
-      "summary": "Alignment-free protein language model for hierarchical enzyme and EC classification across ten nitrogen-metabolism pathways and 24 terminal outputs. Published in Briefings in Bioinformatics.",
+      "stack": "Python • PyTorch • Protein LLM • ReadTheDocs",
+      "summary": "Alignment-free protein language model for hierarchical enzyme and EC classification across ten nitrogen-metabolism pathways and 24 terminal outputs, building on deepNEC (Briefings in Bioinformatics).",
       "github": "https://github.com/usubioinfo/deepnec-2.0",
-      "doi": "10.1093/bib/bbac071"
+      "doi": "10.1093/bib/bbac071",
+      "webserver": "https://kaabil.net/deepnec-2.0"
     }
   ],
   "webServers": [
-    {
-      "id": "deepHPI",
-      "name": "deepHPI",
-      "url": "http://bioinfo.usu.edu/deepHPI/",
-      "users": "3,400+",
-      "category": "Interactomes",
-      "summary": "Deep learning framework for predicting host-pathogen protein interactions with the interactive Deepteractomer visualization interface."
-    },
     {
       "id": "covidTracker",
       "name": "covidTracker",
       "url": "http://bioinfo.usu.edu/covidTracker/",
       "users": "8,200+",
       "category": "Surveillance",
-      "summary": "Real-time infection statistics tracker and evolutionary tracking portal for COVID-19 pandemic epidemiology."
+      "summary": "COVID-19 disease infection statistics and epidemiological tracking portal."
+    },
+    {
+      "id": "deepHPI",
+      "name": "deepHPI",
+      "url": "http://bioinfo.usu.edu/deepHPI/",
+      "users": "3,400+",
+      "category": "Interactomes",
+      "summary": "Deep learning framework for predicting host–pathogen protein interactions and network visualization, including the Deepteractomer interface."
     },
     {
       "id": "GreeningDB",
@@ -105,7 +117,7 @@
       "url": "http://bioinfo.usu.edu/GreeningDB/",
       "users": "3,100+",
       "category": "Interactomes",
-      "summary": "Interactive database of host-pathogen interactions and comparative omics of citrus and citrus greening disease (Huanglongbing)."
+      "summary": "Database of host–pathogen interactions and comparative omics of citrus and citrus greening disease (Huanglongbing, HLB)."
     },
     {
       "id": "TritiKBdb",
@@ -113,7 +125,7 @@
       "url": "http://bioinfo.usu.edu/tritikbdb/",
       "users": "2,200+",
       "category": "Interactomes",
-      "summary": "Host-pathogen interaction database for understanding Karnal Bunt disease infection and defense mechanisms in wheat."
+      "summary": "Host–pathogen interaction and functional annotation database for deciphering Karnal bunt disease mechanisms in wheat."
     },
     {
       "id": "legumeSSRdb",
@@ -121,7 +133,7 @@
       "url": "http://bioinfo.usu.edu/legumeSSRdb/",
       "users": "2,000+",
       "category": "Genomics & Markers",
-      "summary": "Comprehensive microsatellite marker database and comparative genomic resource across major legume species."
+      "summary": "Comprehensive microsatellite (SSR) marker database of legume species for germplasm characterization and crop improvement."
     },
     {
       "id": "deepNEC-web",
@@ -129,7 +141,7 @@
       "url": "https://bioinfo.usu.edu/deepNEC/",
       "users": "1,900+",
       "category": "AI Models",
-      "summary": "Alignment-free web platform for identifying and classifying nitrogen mineralization-related enzymes from sequence alone."
+      "summary": "Alignment-free deep learning web server for identifying and classifying nitrogen mineralization-related enzymes from protein sequence."
     },
     {
       "id": "AtSubP2",
@@ -137,7 +149,7 @@
       "url": "https://kaabil.net/AtSubP2/",
       "users": "1,000+",
       "category": "AI Models",
-      "summary": "Deep learning platform for predicting single, dual, and membrane-protein subcellular localization across the Arabidopsis proteome."
+      "summary": "Deep learning web server for predicting and annotating single, dual, and membrane-protein subcellular localization in the Arabidopsis proteome."
     },
     {
       "id": "ranchSATdb",
@@ -145,7 +157,7 @@
       "url": "http://bioinfo.usu.edu/ranchSATdb/",
       "users": "990+",
       "category": "Genomics & Markers",
-      "summary": "Curated database of microsatellite markers and genomic variation across ranch animals and livestock breeds."
+      "summary": "Genome-wide microsatellite marker database of ranch and livestock species for germplasm characterization and animal health."
     },
     {
       "id": "citSATdb",
@@ -153,7 +165,7 @@
       "url": "http://bioinfo.usu.edu/citSATdb/",
       "users": "530+",
       "category": "Genomics & Markers",
-      "summary": "Citrus species microsatellite marker repository and functional annotation database."
+      "summary": "Genome-wide simple sequence repeat (SSR) marker database across Citrus species for germplasm characterization."
     },
     {
       "id": "RSLpred2",
@@ -161,7 +173,7 @@
       "url": "https://kaabil.net/RSLpred2/",
       "users": "360+",
       "category": "AI Models",
-      "summary": "Web server for predicting and annotating protein subcellular localization across the rice proteome."
+      "summary": "Integrated deep learning web server for predicting and annotating subcellular localization across the rice proteome."
     },
     {
       "id": "HuCoPIA",
@@ -169,7 +181,7 @@
       "url": "http://bioinfo.usu.edu/hucopia/",
       "users": "260+",
       "category": "Interactomes",
-      "summary": "Atlas of Human vs. SARS-CoV-2 interactome and comparative interactomic analysis with other Coronaviridae family viruses."
+      "summary": "Atlas of Human vs. SARS-CoV-2 interactome and comparative interactomic analysis across Coronaviridae family viruses."
     },
     {
       "id": "deepNEC-2",
@@ -177,7 +189,7 @@
       "url": "https://kaabil.net/deepnec-2.0",
       "users": "110+",
       "category": "AI Models",
-      "summary": "Multistage web server for functional classification of nitrogen mineralization enzymes using protein language embeddings."
+      "summary": "Freely accessible multistage web server for functional classification of nitrogen mineralization-related enzymes using deep learning, homology, or combined strategies."
     },
     {
       "id": "LegumeLoc",
@@ -193,7 +205,7 @@
       "url": "https://kaabil.net/prgminer",
       "users": "95+",
       "category": "AI Models",
-      "summary": "Interactive web interface for predicting and classifying plant disease resistance genes into 8 structural classes."
+      "summary": "Interactive web interface for predicting and classifying plant resistance genes into eight functional categories from protein sequences."
     },
     {
       "id": "HuPoxNET",
@@ -201,7 +213,7 @@
       "url": "http://bioinfo.usu.edu/hupoxnet/",
       "users": "70+",
       "category": "Interactomes",
-      "summary": "Host-pathogen protein-protein interaction database for Human-Monkeypox virus (Mpox, Variola) pathogenesis."
+      "summary": "Host–pathogen protein–protein interaction atlas and functional annotation resource for Human–Monkeypox virus."
     },
     {
       "id": "APinet",
@@ -209,7 +221,7 @@
       "url": "https://kaabil.net/apinet/",
       "users": "30+",
       "category": "Interactomes",
-      "summary": "Interactive portal for predicting and visualizing protein-protein interactions in the Arabidopsis-Pseudomonas host-pathogen system."
+      "summary": "Web server for predicting and visualizing protein–protein interactions in the Arabidopsis–Pseudomonas host–pathogen system."
     },
     {
       "id": "MINpred-web",
@@ -217,7 +229,7 @@
       "url": "https://kaabil.net/minpred",
       "users": "25+",
       "category": "AI Models",
-      "summary": "Online deep neural network server for multi-class nitrogen mineralization enzyme prediction."
+      "summary": "Web server for multi-class nitrogen mineralization enzyme and EC prediction."
     },
     {
       "id": "HPInet",
@@ -225,7 +237,7 @@
       "url": "http://bioinfo.usu.edu/hpinet/",
       "users": "20+",
       "category": "Interactomes",
-      "summary": "Cereal crops and fungal pathogen protein-protein interaction database and network visualization platform."
+      "summary": "Cereal crops and fungal pathogen protein–protein interaction database and network visualization resource."
     },
     {
       "id": "myDockDB",
@@ -233,12 +245,14 @@
       "url": "https://kaabil.net/myDockDB/",
       "users": "20+",
       "category": "Interactomes",
-      "summary": "Cancer-focused molecular docking database prioritizing natural compounds against multiple myeloma therapeutic protein targets."
+      "summary": "Cancer-focused molecular docking resource for identifying and prioritizing natural compounds against multiple myeloma protein targets."
     }
   ],
   "stats": {
+    "totalPackages": 10,
     "totalWebServers": 19,
     "globalResearchers": "24,000+",
-    "countriesRepresented": "140+"
+    "countriesRepresented": "140+",
+    "analyticsThrough": "July 2026 (GA4 Verified)"
   }
 }

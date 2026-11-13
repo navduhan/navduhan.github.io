@@ -1,27 +1,27 @@
 {
   "philosophy": {
     "title": "Pedagogical Philosophy & Educational Vision",
-    "summary": "Bridging abstract biological concepts with hands-on computational execution. Equipping life scientists with command-line proficiency, reproducible workflows, and rigorous algorithmic reasoning as core competencies for modern genomics.",
+    "summary": "Teaching computational methods as instruments for biological reasoning—connecting experimental questions with reproducible analysis, critical evaluation of model limits, and command-line autonomy across undergraduate and graduate training.",
     "pillars": [
       {
-        "title": "Hands-On, Terminal-First Learning",
-        "description": "Pairing computational lectures with real-world biological datasets, teaching students to work directly in Linux, Python, and R environments."
+        "title": "Biological Reasoning & Critical Interpretation",
+        "description": "Students learn what biological datasets represent, select appropriate statistical or machine learning methods, and distinguish computational predictions from experimentally established functions."
       },
       {
-        "title": "Reproducibility as a Core Standard",
-        "description": "Instilling best practices in version control (Git), containerization, and reproducible bioinformatics workflows from the outset."
+        "title": "Reproducible, Terminal-First Workflows",
+        "description": "Pairing biological questions with prepared notebooks, Linux environments, Git version control, and containerized workflows so analyses remain transparent and re-runnable."
       },
       {
-        "title": "Individualized Mentorship & Ownership",
-        "description": "Guiding undergraduate and graduate students to master analytical pipelines, formulate hypotheses, interpret multi-omics data, and communicate findings."
+        "title": "Structured Mentorship & Early Ownership",
+        "description": "Guiding undergraduate, M.S., Ph.D., and postdoctoral trainees from bounded starter datasets to independent study design, code review, and peer-reviewed co-authorship."
       }
     ]
   },
   "curriculumDevelopment": {
-    "title": "ICAR 5th Dean Committee Curriculum Revision",
+    "title": "ICAR 5th Deans' Committee National Curriculum Revision",
     "period": "2013 – 2018",
     "institution": "Punjab Agricultural University, Ludhiana, India",
-    "description": "Designed 8 courses for the Bioinformatics module in B. Tech Biotechnology Degree under Indian Council of Agricultural Research (ICAR) 5th Dean committee for national course revision."
+    "description": "Designed 8 courses for the Bioinformatics module in the B.Tech. Biotechnology degree under the Indian Council of Agricultural Research (ICAR) 5th Deans' Committee national curriculum revision, plus co-authored the 100-page laboratory manual 'Introduction to Bioinformatics: A Practical Manual' (2012)."
   },
   "courses": [
     {
@@ -31,13 +31,13 @@
       "location": "Logan, UT, USA",
       "level": "Graduate / Undergraduate",
       "term": "2022",
-      "role": "Teaching / Laboratory Instruction",
-      "description": "Advanced computational methods for biological big data: high-throughput sequencing analysis, sequence alignment algorithms, structural modeling, machine learning in genomics, and high-performance computing cluster utilization.",
+      "role": "Instruction & Computational Labs",
+      "description": "Combined undergraduate and graduate course covering computational methods for biological big data: high-throughput sequencing analysis, sequence alignment algorithms, machine learning in genomics, and high-performance cluster computing.",
       "topics": [
         "Sequence Alignment & Dynamic Programming (Needleman-Wunsch, Smith-Waterman)",
-        "NGS Quality Control & Variant Calling Pipelines",
-        "Machine Learning Applications in Biological Data",
-        "HPC Job Scheduling & Shell Scripting"
+        "NGS Quality Control, RNA-Seq & Variant Calling Pipelines",
+        "Machine Learning & Deep Learning Applications in Biological Data",
+        "HPC Job Scheduling (SLURM) & Linux Shell Scripting"
       ]
     },
     {
@@ -47,13 +47,13 @@
       "location": "Ludhiana, India",
       "level": "Graduate (M.S. & Ph.D.)",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "Graduate curriculum covering biological databases, molecular phylogenetics, pairwise and multiple sequence alignment, protein secondary structure prediction, and applied crop genomics.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "Graduate course covering biological databases, molecular phylogenetics, pairwise and multiple sequence alignment, protein structure/function prediction, and applied genomics (full responsibility for lectures, practicals, assessments, and grading).",
       "topics": [
-        "Biological Data Mining & NCBI / Ensembl E-utilities",
+        "Biological Data Mining & NCBI / Ensembl / UniProt Resources",
         "Multiple Sequence Alignment (Clustal, MUSCLE, MAFFT)",
-        "Phylogenetic Tree Construction (Maximum Likelihood & Neighbor-Joining)",
-        "Molecular Marker Discovery (SSRs and SNPs in Plant Breeding)"
+        "Phylogenetic Tree Construction (Maximum Likelihood & Bayesian)",
+        "Molecular Marker Discovery (SSRs and SNPs in Genomics)"
       ]
     },
     {
@@ -63,13 +63,13 @@
       "location": "Ludhiana, India",
       "level": "Graduate (Ph.D.)",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "Doctoral curriculum on computational frontiers: comparative genomics, transcriptomic differential expression modeling, protein-protein interaction networks, and structural docking algorithms.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "Doctoral course on computational frontiers: comparative genomics, transcriptomic differential expression modeling, protein–protein interaction networks, Hidden Markov Models, and structural docking.",
       "topics": [
         "Transcriptome Assembly & Differential Expression (DESeq2, edgeR)",
-        "Protein-Protein Interactome Modeling & Network Analysis",
-        "Molecular Docking & Virtual Screening",
-        "Hidden Markov Models (HMMs) in Gene Prediction"
+        "Protein–Protein Interactome Modeling & Network Analysis",
+        "Molecular Docking & Structure-Based Screening",
+        "Hidden Markov Models (HMMs) in Gene & Domain Prediction"
       ]
     },
     {
@@ -77,15 +77,15 @@
       "title": "Introduction to Bioinformatics",
       "institution": "Punjab Agricultural University",
       "location": "Ludhiana, India",
-      "level": "Undergraduate (B.Tech Biotechnology)",
+      "level": "Undergraduate (B.Tech. Biotechnology)",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "Foundational course establishing core computational competencies for undergraduate biotechnology majors, including Linux shell basics, sequence formats, and analytical servers.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "Foundational undergraduate course establishing core computational competencies for biotechnology majors, including Unix/Linux essentials, biological sequence formats, BLAST, and analytical web servers.",
       "topics": [
         "Unix / Linux Operating System Essentials",
         "Biological Sequence Formats (FASTA, FASTQ, SAM/BAM, GFF3)",
-        "BLAST Algorithm Variants & E-value Interpretation",
-        "Primer Design & In Silico PCR Diagnostics"
+        "BLAST Algorithm Variants & Statistical E-value Interpretation",
+        "Primer Design & In Silico Sequence Diagnostics"
       ]
     },
     {
@@ -95,13 +95,13 @@
       "location": "Ludhiana, India",
       "level": "Undergraduate",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "High-throughput technologies in genomics and proteomics: whole-genome sequencing, microarrays, mass spectrometry data analysis, and functional annotation of proteomes.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "High-throughput technologies in genomics and proteomics: whole-genome sequencing, assembly and scaffolding, mass spectrometry proteome identification, and functional pathway enrichment.",
       "topics": [
-        "Next-Generation Sequencing Platforms & Quality Control",
+        "Next-Generation Sequencing Platforms & Read Quality Control",
         "De Novo Genome Assembly & Scaffolding",
-        "Mass Spectrometry Peptide Identification & UniProt Proteomes",
-        "Gene Ontology (GO) Enrichment & Pathway Analysis"
+        "Proteome Identification & Functional Annotation",
+        "Gene Ontology (GO) & Metabolic Pathway Enrichment"
       ]
     },
     {
@@ -111,13 +111,13 @@
       "location": "Ludhiana, India",
       "level": "Undergraduate",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "Mathematical models in molecular biology, algorithm design for biological strings, population genetics modeling, and computational scripting.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "Algorithmic and mathematical foundations of computational biology: dynamic programming, Markov models for sequence motifs, population genetics metrics, and scientific scripting.",
       "topics": [
-        "Dynamic Programming Algorithms",
-        "Markov Chains & Sequence Motif Discovery",
-        "Hardy-Weinberg Equilibrium & Population Genetics Metrics",
-        "Python Scripting for Biologists"
+        "Dynamic Programming & String Matching Algorithms",
+        "Markov Chains & Regulatory Motif Discovery",
+        "Population Genetics & Evolutionary Distance Models",
+        "Python & Scripting for Biological Data Analysis"
       ]
     },
     {
@@ -127,62 +127,102 @@
       "location": "Ludhiana, India",
       "level": "Undergraduate",
       "term": "2013 – 2018",
-      "role": "Teaching Assistant, Bioinformatics",
-      "description": "Supervised hands-on research training and practical sessions for undergraduate biotechnology students in computational biology and bioinformatics tools.",
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "description": "Supervised hands-on computational research training and practical laboratory sessions for undergraduate biotechnology students.",
       "topics": [
-        "Research Project Execution & Milestone Tracking",
-        "Scientific Code Documentation & Version Control",
-        "Data Curation & Presentation of Results"
+        "End-to-End Bioinformatics Project Execution",
+        "Reproducible Documentation & Version Control",
+        "Data Curation, Visualization & Scientific Reporting"
       ]
     }
   ],
   "workshops": [
     {
-      "title": "NGS Data Analysis Workshop",
-      "audience": "Graduate Students, Postdocs & Life Science Researchers",
-      "duration": "Hands-On Training",
-      "description": "Hands-on training on RNA-Seq, ChIP-Seq, and variant calling pipelines.",
+      "title": "NGS Data Analysis Training",
+      "audience": "Graduate Students, Postdocs & Laboratory Researchers",
+      "duration": "Small-Group & Hands-On Sessions",
+      "description": "Hands-on training covering end-to-end RNA-Seq (pySeqRNA), ChIP-Seq, and variant calling workflows on real sequencing datasets.",
       "stack": "Linux • RNA-Seq • ChIP-Seq • Variant Calling"
     },
     {
       "title": "Linux for Biologists",
-      "audience": "Life Scientists & Diagnosticians",
-      "duration": "Practical Training",
-      "description": "Command-line tools and scripting for biological data analysis.",
-      "stack": "Bash • Linux Commands • Text Processing • Shell Scripting"
+      "audience": "Life Scientists & Experimental Researchers",
+      "duration": "Practical Command-Line Training",
+      "description": "Command-line tools, shell scripting, text processing, and HPC job management tailored for biologists transitioning to computational analysis.",
+      "stack": "Bash • Unix Utilities • Shell Scripting • SLURM HPC"
     },
     {
       "title": "Machine Learning in Bioinformatics",
-      "audience": "Bioinformaticians & Quantitative Biologists",
-      "duration": "Python-Based Workshop",
-      "description": "Python-based workshops on machine learning applications in biological data.",
-      "stack": "Python • Scikit-Learn • Deep Learning • Sequence Models"
+      "audience": "Graduate & Quantitative Biology Trainees",
+      "duration": "Python-Based Sessions",
+      "description": "Practical Python sessions on feature extraction, homology-aware dataset splitting, scikit-learn, and deep learning sequence models.",
+      "stack": "Python • scikit-learn • PyTorch • Sequence Modeling"
     }
   ],
   "mentoring": [
     {
       "period": "Nov 2023 – Present",
-      "institution": "South Dakota State University (ADRDL)",
+      "institution": "Computational Genomics & Viral Bioinformatics",
       "role": "Research Associate III, Bioinformatics",
-      "details": "Mentor graduate students in bioinformatics methods and project design, developing computational algorithms for viral genome analysis and disease surveillance."
+      "details": "Dissertation research advisor to a Ph.D. student (since Spring 2025), co-mentor of a postdoctoral researcher (since July 2026), M.S. graduate committee member (graduated Dec 2024), and mentor to laboratory researchers in Nextflow pipelines, phylogenetics, and amplicon sequencing."
     },
     {
       "period": "Jan 2019 – Nov 2023",
       "institution": "Utah State University",
       "role": "Graduate Research Assistant",
-      "details": "Mentored undergraduate and graduate researchers in machine learning pipelines for RNA-Seq, genome annotation, and variant analysis, and conducted workshops on NGS and Linux."
+      "details": "Mentored graduate and undergraduate researchers in deep learning architectures, protein language models, RNA-Seq pipelines, and public web server deployment, leading to multiple student co-authored journal publications."
     },
     {
       "period": "Aug 2011 – Dec 2018",
       "institution": "Punjab Agricultural University",
-      "role": "Teaching Assistant, Bioinformatics",
-      "details": "Assisted in teaching graduate and undergraduate courses in bioinformatics, genomics, and computational biology; supervised student research projects and laboratory sessions."
+      "role": "Teaching Assistant, Bioinformatics (Full-Time Appointment)",
+      "details": "Supervised graduate and undergraduate research projects, practical computational laboratories, and bioinformatics theses while delivering six core undergraduate and graduate courses."
     },
     {
       "period": "Jul 2010 – Aug 2011",
       "institution": "Guru Nanak Girls College, Ludhiana",
       "role": "Lecturer, Bioinformatics",
-      "details": "Taught undergraduate courses in bioinformatics and biotechnology, and supervised student research projects and internships."
+      "details": "Taught undergraduate courses in bioinformatics and biotechnology and supervised undergraduate research projects and sequence-analysis internships."
     }
-  ]
+  ],
+  "service": {
+    "journalsReviewed": [
+      "Briefings in Bioinformatics",
+      "Frontiers in Plant Science",
+      "BMC Genomics",
+      "Scientific Reports (Nature)",
+      "Viruses",
+      "Frontiers in Cell and Developmental Biology",
+      "Genes",
+      "Forests",
+      "Journal of Plant Biochemistry and Biotechnology"
+    ],
+    "roles": [
+      {
+        "title": "Graduate Committee Member (M.S., Graduated Dec 2024)",
+        "org": "Graduate Thesis Committee Service",
+        "period": "2024"
+      },
+      {
+        "title": "Grant Proposal Reviewer — URCO Grant Program",
+        "org": "Undergraduate Research and Creative Opportunities, Utah State University",
+        "period": "2022 – 2023"
+      },
+      {
+        "title": "Symposium Moderator and Evaluator",
+        "org": "Utah State University Student Research Symposium",
+        "period": "2023"
+      },
+      {
+        "title": "President, Indian Student Association",
+        "org": "Utah State University, Logan, UT",
+        "period": "2021 – 2022"
+      },
+      {
+        "title": "15 Invited Lectures & Faculty Training Workshops",
+        "org": "ICAR Institutes, Universities & National Symposia",
+        "period": "2013 – 2017"
+      }
+    ]
+  }
 }

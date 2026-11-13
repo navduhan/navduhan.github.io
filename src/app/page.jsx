@@ -6,7 +6,7 @@ import teaching from "@/data/teaching.json";
 import eduAwards from "@/data/education_awards.json";
 
 export default function HomePage() {
-  const featuredGrant = grants.find((g) => g.highlight) || grants[0];
+  const awardedGrants = grants.filter((g) => g.status === "Awarded");
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-12 space-y-16">
@@ -15,30 +15,30 @@ export default function HomePage() {
         <div className="lg:col-span-8 space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200/80 text-sky-800 text-xs font-semibold uppercase tracking-wider">
             <span className="w-2 h-2 rounded-full bg-[#138808]" />
-            Computational Biologist &bull; NGS &amp; Multi-Omics &bull; AI &bull; Systems Biology &bull; Web Servers
+            Computational Biologist &bull; Genomics &amp; Multi-Omics &bull; AI / ML &bull; Systems Biology &bull; Open Resources
           </div>
 
           <h1 className="text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-            Building NGS, <span className="hero-gradient-text">AI</span> and network methods, and the public web servers &amp; databases that make them usable.
+            Building sequencing, <span className="hero-gradient-text">AI</span> and network methods, and the open web servers &amp; databases that make them usable.
           </h1>
 
           <p className="text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-            I develop pipelines for sequencing and multi-omics analysis, sequence-based machine learning models, and
-            systems-level host-pathogen networks, and release them as web servers and databases. Applications span viral
-            pathogens, crops, livestock, and human disease.
+            I develop reproducible workflows for high-throughput sequencing and multi-omics, sequence-based machine
+            learning predictors of molecular function, and systems-level interaction networks—deployed as open software,
+            databases, and web servers across plant, microbial, animal, viral, and human systems.
           </p>
 
           {/* Quick Credentials Strip */}
-          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs font-mono">
             <span className="px-3 py-1.5 rounded-lg bg-white border border-sky-100 text-slate-700 font-semibold shadow-xs">
               🎓 Ph.D. Dec 2024 &bull; Utah State University
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-white border border-sky-100 text-slate-700 font-semibold shadow-xs">
-              🧬 Computational Biologist &bull; Bioinformatician
-            </span>
             <span className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[#138808] font-semibold shadow-xs flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#138808]" />
-              $2.27M Active Grant Portfolio
+              {profile.metrics.grantsFunding} Awarded Grants ($1.80M Active)
+            </span>
+            <span className="px-3 py-1.5 rounded-lg bg-white border border-sky-100 text-sky-800 font-semibold shadow-xs">
+              🌍 {profile.metrics.globalUsers} Users &bull; {profile.metrics.countries} Countries
             </span>
           </div>
 
@@ -51,9 +51,9 @@ export default function HomePage() {
               "Deep Learning & AI",
               "Protein Language Models",
               "Systems Biology",
-              "Host-Pathogen Interactomes",
+              "Interaction Networks",
               "Web Servers & Databases",
-              "Viral Genomics"
+              "Comparative & Viral Genomics",
             ].map((tag, i) => (
               <span
                 key={i}
@@ -79,7 +79,12 @@ export default function HomePage() {
               <div>
                 <h3 className="font-display font-bold text-slate-900 text-lg">Dr. Naveen Duhan</h3>
                 <p className="text-xs text-sky-700 font-semibold">Computational Biology &amp; Genomics</p>
-                <p className="text-[11px] text-slate-500 font-mono">naveen.duhan@outlook.com</p>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="text-[11px] text-slate-500 hover:text-sky-700 font-mono transition"
+                >
+                  {profile.email}
+                </a>
               </div>
             </div>
 
@@ -87,34 +92,78 @@ export default function HomePage() {
               <div className="flex justify-between items-center">
                 <span className="text-slate-500 font-medium">Awarded Research Funding</span>
                 <span className="font-bold text-sky-800 bg-sky-100/70 px-2 py-0.5 rounded font-mono-nums">
-                  {profile.metrics.grantsFunding}
+                  {profile.metrics.grantsFunding} ($1.80M Active)
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Global Web Server Reach</span>
+                <span className="text-slate-500 font-medium">Global Resource Reach</span>
                 <span className="font-bold text-cyan-800 bg-cyan-100/70 px-2 py-0.5 rounded font-mono-nums">
-                  {profile.metrics.globalUsers} Users
+                  {profile.metrics.globalUsers} ({profile.metrics.countries})
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Peer-Reviewed Papers</span>
+                <span className="text-slate-500 font-medium">Publications &amp; Citations</span>
                 <span className="font-bold text-indigo-800 bg-indigo-100/70 px-2 py-0.5 rounded font-mono-nums">
-                  {profile.metrics.publications} Works
+                  {profile.metrics.publications} &bull; {profile.metrics.citations} (h={profile.metrics.hIndex})
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Software &amp; Web Resources</span>
+                <span className="text-slate-500 font-medium">Software &amp; Web Servers</span>
                 <span className="font-bold text-[#138808] bg-emerald-50 px-2 py-0.5 rounded font-mono-nums">
-                  9 Packages &bull; 13 Resources
+                  {profile.metrics.softwarePackages} Tools &bull; {profile.metrics.webServers} Servers
                 </span>
               </div>
+            </div>
+
+            {/* Direct Scholarly Profile Links */}
+            <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-sky-100 text-[11px] font-mono font-semibold text-slate-600">
+              <a
+                href={profile.googleScholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-white border border-sky-200 hover:border-sky-400 hover:text-sky-800 transition"
+              >
+                Scholar
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-white border border-sky-200 hover:border-sky-400 hover:text-sky-800 transition"
+              >
+                GitHub
+              </a>
+              <a
+                href={`https://orcid.org/${profile.orcid}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-white border border-sky-200 hover:border-sky-400 hover:text-sky-800 transition"
+              >
+                ORCID
+              </a>
+              <a
+                href={profile.researchGate}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-white border border-sky-200 hover:border-sky-400 hover:text-sky-800 transition"
+              >
+                ResearchGate
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-white border border-sky-200 hover:border-sky-400 hover:text-sky-800 transition"
+              >
+                LinkedIn
+              </a>
             </div>
 
             <Link
               href="/research-grants/"
               className="w-full py-2.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-300 font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-xs text-decoration-none"
             >
-              <span>Explore Four Research Pillars</span>
+              <span>Explore Research Pillars &amp; Grants</span>
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
               </svg>
@@ -123,7 +172,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURED AWARD BANNER (USDA-APHIS Interactome Grant) */}
+      {/* EXTERNALLY FUNDED RESEARCH PORTFOLIO BANNER */}
       <section className="banner-gradient rounded-3xl p-8 md:p-10 text-white relative overflow-hidden">
         <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -131,32 +180,42 @@ export default function HomePage() {
           <div className="md:col-span-8 space-y-3.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/40 text-cyan-200 text-xs font-mono font-semibold uppercase tracking-wider">
               <span className="w-2 h-2 rounded-full bg-[#ff671f] shadow-xs shadow-orange-500" />
-              Featured Award &bull; {featuredGrant.period}
+              Competitive Research Funding &bull; 2024 – 2029
             </div>
             <h2 className="text-2xl md:text-3xl font-display font-bold text-white tracking-tight leading-snug">
-              Co-PI on <span className="text-[#ff944d] font-extrabold">{featuredGrant.amount}</span>{" "}
-              {featuredGrant.agency} Poultry-HPAI Interactome Award
+              <span className="text-[#ff944d] font-extrabold">{profile.metrics.grantsFunding}</span> in Externally Funded
+              Computational Biology &amp; Genomics Research
             </h2>
             <p className="text-sky-100 text-sm md:text-base leading-relaxed max-w-2xl">
-              {featuredGrant.description}
+              Supported by federal and foundation awards spanning multi-omics interactome modeling, evolutionary
+              genomics, and reproducible bioinformatics pipelines—including PI of a{" "}
+              <strong className="text-white font-semibold">$250,000 subaward</strong> on a{" "}
+              <strong className="text-white font-semibold">$1.30M USDA-APHIS</strong> award, Co-I on a{" "}
+              <strong className="text-white font-semibold">$500K USDA-NIFA</strong> grant, and Co-I on{" "}
+              <strong className="text-white font-semibold">$300K in completed FFAR</strong> awards.
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-xs font-mono text-cyan-100">
-              {featuredGrant.tags.map((tag) => (
-                <span key={tag} className="bg-white/10 px-2.5 py-1 rounded-md border border-white/15">
-                  {tag}
+              {awardedGrants.map((g) => (
+                <span key={g.id} className="bg-white/10 px-2.5 py-1 rounded-md border border-white/15">
+                  {g.agency}: {g.amount} ({g.role})
                 </span>
               ))}
+              <span className="bg-white/10 px-2.5 py-1 rounded-md border border-white/15">
+                FFAR (2 Completed): $300,000 (Co-I)
+              </span>
             </div>
           </div>
 
           <div className="md:col-span-4 flex flex-col gap-3 justify-center items-start md:items-end">
             <Link href="/research-grants/" className="btn-saffron text-sm text-decoration-none">
-              <span>View All $2.27M Grants</span>
+              <span>View Full Grant Portfolio</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </Link>
-            <span className="text-xs text-sky-200 font-mono">Co-PI on USDA-APHIS ($1.97M) &amp; FFAR ($300K)</span>
+            <span className="text-xs text-sky-200 font-mono">
+              $1.80M Active &bull; $300K Completed &bull; $541K Pending NIH
+            </span>
           </div>
         </div>
       </section>
@@ -170,7 +229,7 @@ export default function HomePage() {
               Research Program &bull; Four Scientific Pillars
             </div>
             <h2 className="text-2xl font-display font-bold text-slate-900 mt-1">
-              From Sequencing Data to Predictive Models &amp; Public Resources
+              From Sequencing Data to Predictive Models &amp; Open Resources
             </h2>
           </div>
           <Link
@@ -191,78 +250,85 @@ export default function HomePage() {
               <span className="text-xs font-mono text-slate-400">pySeqRNA &bull; MetaNextViro &bull; miPyRNA</span>
             </div>
             <h3 className="font-display font-bold text-slate-900 text-lg">
-              NGS &amp; Multi-Omics Analytics
+              Computational Genomics, NGS &amp; Multi-Omics
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Pipelines that take raw sequencing reads to biological insight: RNA-Seq, small RNA, metagenomics, amplicon sequencing and variant calling. Applied to viral surveillance (iSNVs, quasispecies), crop stress transcriptomics, livestock markers, and integrated multi-omics.
+              Reproducible workflows that turn raw sequencing reads into biological insight across RNA-Seq, small RNA,
+              metagenomics, targeted amplicons, and variant analysis—applied across plant stress biology, microbial and
+              viral genomics, livestock markers, and human transcriptomes.
             </p>
             <div className="text-xs font-mono text-sky-700 pt-2 flex flex-wrap gap-2">
-              <span className="bg-sky-50 px-2 py-0.5 rounded border border-sky-100">RNA-Seq</span>
+              <span className="bg-sky-50 px-2 py-0.5 rounded border border-sky-100">RNA-Seq &amp; Small RNA</span>
               <span className="bg-sky-50 px-2 py-0.5 rounded border border-sky-100">Metagenomics</span>
-              <span className="bg-sky-50 px-2 py-0.5 rounded border border-sky-100">Variant Calling</span>
+              <span className="bg-sky-50 px-2 py-0.5 rounded border border-sky-100">Variant Analysis</span>
             </div>
           </div>
 
-{/* Pillar 2 */}
+          {/* Pillar 2 */}
           <div className="card-colorful p-7 space-y-3.5 border-l-4 border-l-cyan-500">
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-0.5 rounded bg-cyan-100 text-cyan-800 text-xs font-mono font-bold">
                 PILLAR 02
               </span>
-              <span className="text-xs font-mono text-slate-400">deepNEC 2.0 &bull; PRGminer &bull; MINpred</span>
+              <span className="text-xs font-mono text-slate-400">deepNEC 2.0 &bull; PRGminer &bull; AtSubP-2.0</span>
             </div>
             <h3 className="font-display font-bold text-slate-900 text-lg">
-              Artificial Intelligence &amp; Machine Learning
+              AI &amp; Machine Learning for Molecular Function
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Alignment-free deep learning and protein language models that infer function, localization and interaction properties directly from sequence: enzymes, resistance genes, transporters, subcellular localization, and binding affinity (ΔΔG), benchmarked with homology-aware splits.
+              Alignment-free deep learning and protein language models that infer hierarchical enzyme classes, disease
+              resistance genes, and single, dual, and membrane subcellular localization directly from sequence,
+              benchmarked under homology-aware splits with calibrated uncertainty.
             </p>
             <div className="text-xs font-mono text-teal-700 pt-2 flex flex-wrap gap-2">
               <span className="bg-teal-50 px-2 py-0.5 rounded border border-teal-100">Deep Learning</span>
               <span className="bg-teal-50 px-2 py-0.5 rounded border border-teal-100">Protein Language Models</span>
-              <span className="bg-teal-50 px-2 py-0.5 rounded border border-teal-100">Genome Annotation</span>
+              <span className="bg-teal-50 px-2 py-0.5 rounded border border-teal-100">Homology-Aware Evaluation</span>
             </div>
           </div>
 
-{/* Pillar 3 */}
+          {/* Pillar 3 */}
           <div className="card-colorful p-7 space-y-3.5 border-l-4 border-l-indigo-500">
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-mono font-bold">
                 PILLAR 03
               </span>
-              <span className="text-xs font-mono text-slate-400">deepHPI &bull; HuCoPIA &bull; HuPoxNET</span>
+              <span className="text-xs font-mono text-slate-400">deepHPI &bull; HuCoPIA &bull; TritiKBdb</span>
             </div>
             <h3 className="font-display font-bold text-slate-900 text-lg">
-              Systems Biology &amp; Host–Pathogen Networks
+              Systems Biology &amp; Interaction Networks
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Protein-protein interactomes within and between species, integrated with expression, pathway and regulatory data, to explain susceptibility, virulence and resistance in human, animal and plant systems, including host co-factors and innate immune signaling.
+              Intra- and inter-species protein–protein interaction networks integrated with expression, metabolic
+              pathway, and regulatory layers to uncover candidate hubs, host co-factors, and stress or disease mechanisms
+              across plant, microbial, animal, and human systems.
             </p>
             <div className="text-xs font-mono text-indigo-700 pt-2 flex flex-wrap gap-2">
               <span className="bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Interactomics</span>
               <span className="bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Network Integration</span>
-              <span className="bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Innate Immunity</span>
+              <span className="bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">Pathway Modeling</span>
             </div>
           </div>
 
-{/* Pillar 4 */}
+          {/* Pillar 4 */}
           <div className="card-colorful p-7 space-y-3.5 border-l-4 border-l-[#ff671f]">
             <div className="flex items-center justify-between">
               <span className="px-2.5 py-0.5 rounded bg-orange-100 text-[#e65100] text-xs font-mono font-bold">
                 PILLAR 04
               </span>
-              <span className="text-xs font-mono text-slate-400">13 Web Resources &bull; 9 Packages</span>
+              <span className="text-xs font-mono text-slate-400">19 Web Resources &bull; 10 Tools</span>
             </div>
             <h3 className="font-display font-bold text-slate-900 text-lg">
               Web Servers, Databases &amp; Reproducible Software
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Cost-effective prediction servers, curated databases (microsatellite markers, host-pathogen interactomes, surveillance trackers) and containerized Nextflow DSL2 workflows, used by more than 11,000 researchers worldwide.
+              Public prediction servers, curated genomic and host–pathogen databases, and containerized Nextflow DSL2 and
+              Python packages built to FAIR standards—accessed by more than 24,000 researchers across 140+ countries.
             </p>
             <div className="text-xs font-mono text-[#e65100] pt-2 flex flex-wrap gap-2">
-              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">13 Web Resources</span>
-              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">Nextflow DSL2</span>
-              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">11,000+ Users</span>
+              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">19 Web Resources</span>
+              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">10 Software Tools</span>
+              <span className="bg-orange-50 px-2 py-0.5 rounded border border-orange-200">24,000+ Global Users</span>
             </div>
           </div>
         </div>
@@ -273,51 +339,61 @@ export default function HomePage() {
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
             <span className="w-2.5 h-1 rounded bg-sky-500" />
-            Research Vision &bull; Methodological Trajectory &bull; Research Leadership
+            Research Vision &bull; Methodological Trajectory &bull; Open Science
           </div>
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-900">
-            From sequence-level classification to predictive interactomes and public resources.
+            Connecting genomic variation, molecular function, and biological networks.
           </h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 text-slate-600 leading-relaxed text-sm md:text-base">
           <div className="space-y-4">
             <p>
-              I have built an independent methodological trajectory spanning from sequence-level classification to proteome-scale
-              host–pathogen interactomes. To resolve functional properties directly from sequence, I developed{" "}
-              <strong className="text-slate-900 font-semibold">SNVguru</strong> for variant analysis (adopted by 50+ research
-              groups worldwide). As first author of <strong className="text-slate-900 font-semibold">deepNEC</strong>, I conceived
-              and developed an alignment-free architecture achieving &gt;95% accuracy in classifying metabolic enzymes, establishing
-              the deep learning foundation to predict viral variant effects in host cellular contexts.
+              My research trajectory connects sequence-level modeling with multi-omics and proteome-scale network
+              analysis. To automate variant and transcriptome workflows, I developed{" "}
+              <strong className="text-slate-900 font-semibold">SNVguru</strong> (adopted by 50+ research groups),{" "}
+              <strong className="text-slate-900 font-semibold">pySeqRNA</strong> (500+ users), and{" "}
+              <strong className="text-slate-900 font-semibold">miPyRNA</strong>. In sequence-based machine learning, I
+              developed <strong className="text-slate-900 font-semibold">deepNEC</strong> and{" "}
+              <strong className="text-slate-900 font-semibold">deepNEC 2.0</strong> for alignment-free hierarchical
+              enzyme prediction, <strong className="text-slate-900 font-semibold">PRGminer</strong> for resistance-gene
+              classification, and <strong className="text-slate-900 font-semibold">AtSubP-2.0</strong> and{" "}
+              <strong className="text-slate-900 font-semibold">RSLpred2</strong> for proteome-wide subcellular
+              localization.
             </p>
             <p>
-              I next expanded this foundation to transcriptomics and interactomics. To integrate expression dynamics with interactome
-              networks, I developed <strong className="text-slate-900 font-semibold">pySeqRNA</strong>, and as first
-              author of <strong className="text-slate-900 font-semibold">HuCoPIA</strong>, conceived a coronavirus interactome atlas
-              spanning viral families. For <strong className="text-slate-900 font-semibold">deepHPI</strong>, I designed feature
-              extraction and modeling pipelines achieving AUROC &gt; 0.90, part of 13 deployed software packages and web resources
-              accessed by researchers worldwide.
+              At the systems level, I built deep learning frameworks and comparative interactome resources—including{" "}
+              <strong className="text-slate-900 font-semibold">deepHPI</strong>,{" "}
+              <strong className="text-slate-900 font-semibold">HuCoPIA</strong>,{" "}
+              <strong className="text-slate-900 font-semibold">HuPoxNET</strong>,{" "}
+              <strong className="text-slate-900 font-semibold">TritiKBdb</strong>, and{" "}
+              <strong className="text-slate-900 font-semibold">GreeningDB</strong>—as part of{" "}
+              <strong className="text-slate-900 font-semibold">10 software packages and 19 web resources</strong>{" "}
+              accessed by 24,000+ users across 140+ countries.
             </p>
           </div>
 
           <div className="space-y-4">
             <p>
-              In recent computational genomics research, I translated these capabilities into high-throughput pathogen surveillance
-              and outbreak analytics. To track rapidly evolving viruses during outbreaks, I led computational genomics for targeted
-              amplicon sequencing studies of emerging avian metapneumovirus (AMPV) genomes as first and co-corresponding author,
-              and co-authored studies on viral genomic diversity.
+              In comparative and pathogen genomics, I pair containerized Nextflow and Python workflows (
+              <strong className="text-slate-900 font-semibold">MetaNextViro</strong>,{" "}
+              <strong className="text-slate-900 font-semibold">PyVirSeq</strong>,{" "}
+              <strong className="text-slate-900 font-semibold">CodonAdaptPy</strong>) with evolutionary and
+              phylodynamic modeling—including leading whole-genome characterization of 91 emerging avian
+              metapneumovirus genomes across subtypes A and B as first and co-corresponding author alongside studies in
+              crops, microbes, livestock, and human disease.
             </p>
             <div className="border-l-2 border-sky-500 pl-4 py-2 bg-sky-50/70 rounded-r-lg text-slate-800 text-xs md:text-sm font-medium">
-              "My research program turns sequencing data into predictive biological understanding. A central question is how
-              genomic variation and molecular networks explain phenotypes, from stress tolerance in crops to virulence in
-              pathogens, that sequence alone cannot predict."
+              &ldquo;Across biological systems, my program emphasizes rigorous homology-aware evaluation, explicit
+              uncertainty calibration, and clearly distinguishing computational predictions from experimentally
+              established functions.&rdquo;
             </div>
             <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono font-bold">
               <Link href="/research-grants/" className="text-sky-700 hover:text-sky-900 underline underline-offset-4">
-                View Awarded Grants ($2.27M) &rarr;
+                View Awarded Grants ({profile.metrics.grantsFunding}) &rarr;
               </Link>
               <Link href="/software-tools/" className="text-teal-700 hover:text-teal-900 underline underline-offset-4">
-                Explore Software &amp; 13 Web Resources &rarr;
+                Explore 10 Tools &amp; 19 Web Resources &rarr;
               </Link>
             </div>
           </div>
@@ -395,7 +471,7 @@ export default function HomePage() {
                         <span className="font-mono font-bold text-slate-700 text-[11px] block mb-0.5">
                           {item.degree.includes("Ph.D.") ? "Doctoral Dissertation:" : "Master's Thesis:"}
                         </span>
-                        <span className="italic font-normal">"{item.thesis}"</span>
+                        <span className="italic font-normal">&ldquo;{item.thesis}&rdquo;</span>
                         {item.advisor && (
                           <span className="block mt-1 font-mono text-[11px] text-sky-700 font-medium">
                             Advisor: {item.advisor}
@@ -468,7 +544,7 @@ export default function HomePage() {
                       <span className="font-bold">{m.outlet} ({m.year})</span>
                       <span className="text-slate-400">{m.institution}</span>
                     </div>
-                    <div className="font-medium text-slate-800 text-xs">"{m.title}"</div>
+                    <div className="font-medium text-slate-800 text-xs">&ldquo;{m.title}&rdquo;</div>
                   </div>
                 ))}
               </div>
@@ -546,7 +622,7 @@ export default function HomePage() {
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
               <span className="w-2.5 h-1 rounded bg-[#138808]" />
-              Pedagogy &amp; Education &bull; 7 Formal University Curricula
+              Pedagogy &amp; Education &bull; 7 Formal University Courses &bull; National Curriculum Design
             </div>
             <h2 className="text-2xl font-display font-bold text-slate-900 mt-1">
               Teaching, Coursework &amp; Computational Mentoring
@@ -599,7 +675,7 @@ export default function HomePage() {
                 href="/teaching/"
                 className="text-xs font-mono font-bold text-sky-700 hover:text-sky-900 flex items-center gap-1 hover:underline"
               >
-                <span>View all 7 courses, workshops, and syllabi</span> &rarr;
+                <span>View all 7 courses, ICAR curriculum design &amp; service</span> &rarr;
               </Link>
             </div>
           </div>
@@ -612,7 +688,7 @@ export default function HomePage() {
                 Pedagogical Philosophy
               </div>
               <h3 className="font-display font-bold text-slate-900 text-base leading-snug">
-                Terminal-First Learning &amp; Rigorous Trainee Ownership
+                Biological Reasoning, Reproducible Workflows &amp; Trainee Ownership
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {teaching.philosophy.summary}
@@ -620,16 +696,16 @@ export default function HomePage() {
 
               <div className="space-y-2 pt-2 border-t border-emerald-100/80 font-mono text-xs">
                 <div className="flex justify-between items-center py-1 border-b border-slate-100">
-                  <span className="text-slate-500">Direct Trainees Mentored</span>
-                  <span className="font-bold text-slate-900">18+ Scholars</span>
+                  <span className="text-slate-500">Research Mentoring</span>
+                  <span className="font-bold text-slate-900">Ph.D., Postdoc, M.S. &amp; B.S.</span>
                 </div>
                 <div className="flex justify-between items-center py-1 border-b border-slate-100">
                   <span className="text-slate-500">Formal Curricula</span>
-                  <span className="font-bold text-slate-900">7 University Courses</span>
+                  <span className="font-bold text-slate-900">7 Courses + 8 ICAR Syllabi</span>
                 </div>
                 <div className="flex justify-between items-center py-1">
-                  <span className="text-slate-500">Hands-on Workshops</span>
-                  <span className="font-bold text-[#138808]">Linux &bull; NGS &bull; ML</span>
+                  <span className="text-slate-500">Invited Training</span>
+                  <span className="font-bold text-[#138808]">15 Lectures &bull; Linux/NGS/ML</span>
                 </div>
               </div>
             </div>

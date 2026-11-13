@@ -1,20 +1,24 @@
 {
   "name": "Naveen Duhan",
   "degree": "Ph.D.",
-  "title": "Research Associate III, Bioinformatics",
+  "title": "Computational Biologist & Bioinformatician",
+  "institutionalRole": "Research Associate III, Bioinformatics",
   "shortTitle": "Computational Biologist",
-  "institution": "Animal Disease Research & Diagnostic Laboratory (ADRDL)",
+  "institution": "Animal Disease Research & Diagnostic Laboratory",
   "department": "Department of Veterinary & Biomedical Sciences",
   "university": "South Dakota State University",
   "office": "Room 118, Animal Disease Research and Diagnostic Laboratory",
-  "mailingAddress": "Animal Disease Research, Box 2175, University Station",
+  "mailingAddress": "Box 2175, University Station",
   "location": "Brookings, SD 57007, USA",
   "phone": "605-688-4175",
-  "email": "naveen.duhan@sdstate.edu",
+  "email": "naveen.duhan@outlook.com",
+  "institutionalEmail": "naveen.duhan@sdstate.edu",
   "personalEmail": "naveen.duhan@outlook.com",
   "website": "https://naveenduhan.com",
   "github": "https://github.com/navduhan",
-  "linkedin": "https://linkedin.com/in/navduhan",
+  "linkedin": "https://www.linkedin.com/in/navduhan/",
+  "googleScholar": "https://scholar.google.com/citations?user=kvf8JJQAAAAJ&hl=en",
+  "researchGate": "https://www.researchgate.net/profile/Naveen-Duhan",
   "orcid": "0000-0002-3958-3729",
   "phd": {
     "field": "Plant Sciences (Bioinformatics and Computational Biology)",
@@ -24,21 +28,26 @@
     "thesis": "Machine Learning and Data Mining in Complex Genomics Big Data: Developing Efficient Tools to Advance Computational Systems Biology"
   },
   "metrics": {
-    "grantsFunding": "$2.27M",
-    "activeGrants": "$2,269,435",
-    "aphisAward": "$1,969,435",
-    "sdsuSubaward": "$799,443",
+    "grantsFunding": "$2.10M",
+    "activeGrants": "$1,798,992",
+    "completedGrants": "$300,000",
+    "totalAwarded": "$2,098,992",
+    "aphisAward": "$1,298,992",
+    "sdsuSubaward": "$250,000",
+    "nifaAward": "$500,000",
     "publications": 34,
-    "firstAuthorPubs": 12,
-    "citations": "416+",
+    "journalArticles": 33,
+    "doiPosters": 1,
+    "citations": "431+",
     "hIndex": 10,
-    "i10Index": 10,
-    "softwarePackages": 9,
-    "webServers": 13,
-    "globalUsers": "11,000+"
+    "i10Index": 11,
+    "softwarePackages": 10,
+    "webServers": 19,
+    "globalUsers": "24,000+",
+    "countries": "140+"
   },
   "fiveYearVision": {
-    "title": "Multi-Omics, AI, and Systems Biology for Predictive Genomics",
-    "summary": "Connecting NGS and multi-omics discovery with AI-based annotation and interaction prediction, systems-level networks, and public web servers and databases for plants, animals, and humans."
+    "title": "Computational Biology of Genomes, Proteins, and Networks",
+    "summary": "Developing reproducible sequencing and multi-omics workflows, sequence-based machine learning predictors of molecular function, systems-level interaction networks, and open web servers and databases across plant, microbial, animal, viral, and human systems."
   }
 }

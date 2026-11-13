@@ -271,8 +271,8 @@ export default async function BlogPostPage({ params }) {
         </div>
 
         <p className="text-xs text-slate-600 leading-relaxed border-t border-sky-100 pt-3">
-          I develop computational genomics pipelines for viral surveillance, open-source bioinformatics
-          software, and public web resources accessed by researchers worldwide.
+          I develop reproducible sequencing and multi-omics workflows, sequence-based machine learning models,
+          interaction networks, and open web resources accessed by 24,000+ researchers worldwide.
         </p>
       </div>
     </article>

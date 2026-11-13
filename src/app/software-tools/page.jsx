@@ -4,7 +4,8 @@ import WebServersCatalog from "@/components/WebServersCatalog";
 
 export const metadata = {
   title: "Software & Web Servers — Dr. Naveen Duhan",
-  description: "9 production bioinformatics software packages (Nextflow DSL2, Python CLIs, PyTorch LLMs) and 19 deployed web servers accessed by 24,000+ researchers in 140+ countries.",
+  description:
+    "10 open-source bioinformatics software packages (Nextflow DSL2, Python CLIs, deep learning & protein language models) and 19 deployed web servers accessed by 24,000+ researchers in 140+ countries.",
 };
 
 export default function SoftwareToolsPage() {
@@ -14,33 +15,33 @@ export default function SoftwareToolsPage() {
       <div className="space-y-3 border-b border-sky-100 pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
           <span className="w-2.5 h-1 rounded bg-sky-500" />
-          Full-Stack Bio-Computing &bull; 9 Software Packages &bull; 19 Deployed Web Platforms
+          Open Bio-Computing &bull; {tools.packages.length} Software Tools &bull; {tools.webServers.length} Deployed Web Resources
         </div>
         <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-900">
           Software Architecture &amp; Web Infrastructure
         </h1>
         <p className="text-slate-600 max-w-3xl leading-relaxed">
-          I engineer reproducible computational pipelines, high-performance command-line packages, and production
-          databases that empower scientists worldwide to analyze complex omics data.
+          I engineer reproducible computational workflows, open-source Python packages, curated databases, and public
+          prediction servers accessed by more than 24,000 researchers across 140+ countries.
         </p>
       </div>
 
       {/* Production CLI & Nextflow Pipeline Terminal */}
       <PipelineTerminal />
 
-      {/* Software Packages Catalog (9 Packages) */}
+      {/* Software Packages Catalog (10 Packages) */}
       <div className="space-y-6 pt-2">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-sky-100 pb-3">
           <div>
             <h2 className="text-2xl font-display font-bold text-slate-900">
-              Production Software Packages (9)
+              Open-Source Software Packages &amp; Workflows ({tools.packages.length})
             </h2>
             <p className="text-xs text-slate-500 font-mono mt-1">
-              Nextflow DSL2 pipelines, Python CLI utilities, Zenodo-checksummed models &amp; deep learning frameworks
+              Nextflow DSL2 pipelines, Python CLI packages, Zenodo-checksummed models &amp; protein language model tools
             </p>
           </div>
           <div className="text-xs font-mono text-slate-500">
-            Open-Source on <span className="text-sky-700 font-bold">GitHub &bull; PyPI &bull; Zenodo</span>
+            Distributed via <span className="text-sky-700 font-bold">GitHub &bull; PyPI &bull; Zenodo</span>
           </div>
         </div>
 
@@ -48,7 +49,7 @@ export default function SoftwareToolsPage() {
           {tools.packages.map((pkg) => (
             <div key={pkg.name} className="card-colorful p-6 space-y-3.5 flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start gap-2">
                   <span className="px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-mono font-bold">
                     {pkg.type}
                   </span>
@@ -66,19 +67,36 @@ export default function SoftwareToolsPage() {
                 <div className="text-sky-700 font-semibold text-[11px] truncate">
                   {pkg.stack}
                 </div>
-                <div className="flex items-center justify-between text-slate-500 pt-1">
-                  <a
-                    href={pkg.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sky-600 hover:text-sky-800 font-bold hover:underline"
-                  >
-                    GitHub Repository &rarr;
-                  </a>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-slate-500 pt-1">
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={pkg.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-600 hover:text-sky-800 font-bold hover:underline"
+                    >
+                      GitHub &rarr;
+                    </a>
+                    {pkg.webserver && (
+                      <a
+                        href={pkg.webserver}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-teal-700 hover:text-teal-900 font-bold hover:underline"
+                      >
+                        Web Server &rarr;
+                      </a>
+                    )}
+                  </div>
                   {pkg.doi && (
-                    <span className="text-[10px] text-slate-400">
-                      {pkg.doi.startsWith("10.") ? `DOI: ${pkg.doi}` : "Zenodo"}
-                    </span>
+                    <a
+                      href={`https://doi.org/${pkg.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] text-slate-500 hover:text-sky-700 hover:underline"
+                    >
+                      DOI: {pkg.doi}
+                    </a>
                   )}
                 </div>
               </div>

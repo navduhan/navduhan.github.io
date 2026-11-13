@@ -13,7 +13,7 @@ export default function BlogPage() {
       <div className="space-y-4 border-b border-sky-100 pb-8">
         <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
           <span className="w-2.5 h-1 rounded bg-sky-500" />
-          Technical Writing &bull; Methodological Guides &bull; Diagnostic Practice
+          Technical Writing &bull; Methodological Guides &bull; Reproducible Workflows
         </div>
         <h1 className="text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
           Bioinformatics Insights &amp; Technical Guides
