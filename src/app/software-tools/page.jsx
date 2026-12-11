@@ -78,7 +78,7 @@ export default function SoftwareToolsPage() {
 
                 {pkg.doi && pkg.doi.startsWith("10.") && (
                   <a
-                    href={`https://doi.org/${pkg.doi}`}
+                    href={pkg.doiHref || `https://doi.org/${pkg.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[12px] font-mono text-[#475569] hover:text-[#2980B9] hover:underline"

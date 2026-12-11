@@ -43,12 +43,12 @@ const RESEARCH_AREAS = [
 ];
 
 const SELECTED_KEYS = [
+  "duhan2026deepnec2",
   "duhan2026ampvtargeted",
   "nadipelly2026prrsv",
   "duhan2025prgminer",
   "duhan2025atsubp",
   "duhan2025rslpred2",
-  "duhan2022deepnec",
 ];
 
 function formatCitationVolume(pub) {
@@ -223,41 +223,45 @@ export default function HomePage() {
         </div>
 
         <ol className="space-y-4 text-[14.5px] text-[#1E293B]">
-          {selectedPubs.map((pub) => (
-            <li key={pub.key} className="academic-card p-4 space-y-1.5">
-              <div className="font-semibold text-[#0F172A] leading-snug">
-                {pub.doi ? (
-                  <a
-                    href={`https://doi.org/${pub.doi}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#2980B9] transition-colors text-decoration-none text-current"
-                  >
-                    {pub.title}
-                  </a>
-                ) : (
-                  pub.title
-                )}
-              </div>
-              <div className="text-[13.5px] text-[#334155]">
-                {highlightDuhan(pub.authors)} ({pub.year}).{" "}
-                <em className="text-[#0F172A]">{pub.journal}</em>
-                {formatCitationVolume(pub)}.
-              </div>
-              {pub.doi && (
-                <div className="text-[12.5px] font-mono pt-0.5">
-                  <a
-                    href={`https://doi.org/${pub.doi}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="academic-link"
-                  >
-                    https://doi.org/{pub.doi}
-                  </a>
+          {selectedPubs.map((pub) => {
+            const href = pub.doiPendingActivation && pub.url ? pub.url : pub.doi ? `https://doi.org/${pub.doi}` : pub.url;
+            return (
+              <li key={pub.key} className="academic-card p-4 space-y-1.5">
+                <div className="font-semibold text-[#0F172A] leading-snug">
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#2980B9] transition-colors text-decoration-none text-current"
+                    >
+                      {pub.title}
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
                 </div>
-              )}
-            </li>
-          ))}
+                <div className="text-[13.5px] text-[#334155]">
+                  {highlightDuhan(pub.authors)} ({pub.year}).{" "}
+                  <em className="text-[#0F172A]">{pub.journal}</em>
+                  {formatCitationVolume(pub)}
+                  {pub.statusNote ? ` (${pub.statusNote})` : ""}.
+                </div>
+                {pub.doi && href && (
+                  <div className="text-[12.5px] font-mono pt-0.5">
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="academic-link"
+                    >
+                      DOI: {pub.doi}
+                    </a>
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
 

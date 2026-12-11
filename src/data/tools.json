@@ -92,11 +92,12 @@
       "version": "v2.0.2",
       "type": "Protein Language Model",
       "stack": "Python · PyTorch · Protein Language Models",
-      "summary": "Alignment-free protein sequence classifier for hierarchical enzyme and EC prediction across ten nitrogen-metabolism pathways and 24 terminal outputs, extending deepNEC (Briefings in Bioinformatics, 2022).",
+      "summary": "Alignment-free protein language model for hierarchical enzyme and EC classification across ten nitrogen-metabolism pathways and 21 terminal outputs (26 EC annotations), accepted in Frontiers in Microbiology (2026) and building on deepNEC (Briefings in Bioinformatics, 2022).",
       "github": "https://github.com/usubioinfo/deepnec-2.0",
-      "doi": "10.1093/bib/bbac071",
+      "doi": "10.3389/fmicb.2026.1950317",
       "webserver": "https://kaabil.net/deepnec-2.0",
-      "doiLabel": "deepNEC (2022) DOI"
+      "doiLabel": "Front. Microbiol. (In Press)",
+      "doiHref": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1950317/abstract"
     }
   ],
   "webServers": [

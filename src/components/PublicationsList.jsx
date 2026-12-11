@@ -106,7 +106,13 @@ export default function PublicationsList({ publications }) {
         {filtered.map((pub) => {
           const itemNumber = publications.length - publications.indexOf(pub);
           const hasValidDoi = Boolean(pub.doi && /^10\.\d{4,9}\//.test(pub.doi));
-          const primaryHref = hasValidDoi ? `https://doi.org/${pub.doi}` : pub.url;
+          const doiTargetHref =
+            pub.doiPendingActivation && pub.url
+              ? pub.url
+              : hasValidDoi
+              ? `https://doi.org/${pub.doi}`
+              : null;
+          const primaryHref = doiTargetHref || pub.url;
 
           return (
             <div key={pub.key} className="p-4 sm:p-5 flex gap-3.5 items-start">
@@ -133,13 +139,14 @@ export default function PublicationsList({ publications }) {
                 <p className="text-[14px] text-[#334155] leading-relaxed">
                   {renderAuthorsWithHighlight(pub.authors)} ({pub.year}).{" "}
                   <em className="text-[#0F172A]">{pub.journal}</em>
-                  {formatVolumePages(pub)}.
+                  {formatVolumePages(pub)}
+                  {pub.statusNote ? ` (${pub.statusNote})` : ""}.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-1 text-[12.5px]">
-                  {hasValidDoi ? (
+                  {hasValidDoi && doiTargetHref ? (
                     <a
-                      href={`https://doi.org/${pub.doi}`}
+                      href={doiTargetHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-mono academic-link"

@@ -185,12 +185,12 @@ export default async function BlogPostPage({ params }) {
                 <span>{ref.citation}</span>
                 {ref.doi && /^10\.\d{4,9}\//.test(ref.doi) && (
                   <a
-                    href={`https://doi.org/${ref.doi}`}
+                    href={ref.url || `https://doi.org/${ref.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-[12.5px] academic-link ml-2"
                   >
-                    https://doi.org/{ref.doi}
+                    DOI: {ref.doi}
                   </a>
                 )}
               </li>

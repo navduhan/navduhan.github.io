@@ -1,5 +1,36 @@
 [
   {
+    "key": "duhan2026deepnec2",
+    "title": "DeepNEC 2.0: Hierarchical Nitrogen Metabolism Enzyme Classification Using Protein Language Models with Homology-Controlled Evaluation",
+    "authors": "Duhan, N., Norton, J. M., and Kaundal, R.*",
+    "journal": "Frontiers in Microbiology",
+    "year": "2026",
+    "volume": "17",
+    "issue": null,
+    "pages": "1950317",
+    "statusNote": "Accepted, in press",
+    "doi": "10.3389/fmicb.2026.1950317",
+    "doiPendingActivation": true,
+    "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1950317/abstract",
+    "category": "ai",
+    "roleBadge": "First Author",
+    "bibtex": "@article{duhan2026deepnec2,\n  author = {Duhan, Naveen and Norton, Jeanette M. and Kaundal, Rakesh},\n  title = {{DeepNEC} 2.0: Hierarchical Nitrogen Metabolism Enzyme Classification Using Protein Language Models with Homology-Controlled Evaluation},\n  journal = {Frontiers in Microbiology},\n  volume = {17},\n  pages = {1950317},\n  year = {2026},\n  note = {Accepted, in press},\n  doi = {10.3389/fmicb.2026.1950317},\n  url = {https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2026.1950317/abstract}\n}"
+  },
+  {
+    "key": "nadipelly2026rpicv",
+    "title": "Development and Preliminary Evaluation of Recombinant Pichinde Virus (rPICV)-Vectored Vaccine for Porcine Reproductive and Respiratory Syndrome Virus (PRRSV) in Pigs",
+    "authors": "Nadipelly, R., Lawson, S., Huang, Q., Sharafeldin, T. A., Temeeyasen, G., Nelson, E., Duhan, N., Selim, M., Murphy, H. L., Liang, Y., Ly, H.*, and Mor, S. K.*",
+    "journal": "Vaccines",
+    "year": "2026",
+    "volume": "14",
+    "issue": "12",
+    "pages": "1045",
+    "doi": "10.3390/vaccines14121045",
+    "url": "https://doi.org/10.3390/vaccines14121045",
+    "category": "viral",
+    "bibtex": "@article{nadipelly2026rpicv,\n  author = {Nadipelly, Ramchander and Lawson, Steven and Huang, Qinfeng and Sharafeldin, Tamer A. and Temeeyasen, Gun and Nelson, Eric and Duhan, Naveen and Selim, Mohamed and Murphy, Hannah Lynne and Liang, Yuying and Ly, Hinh and Mor, Sunil K.},\n  title = {Development and Preliminary Evaluation of Recombinant Pichinde Virus ({rPICV})-Vectored Vaccine for Porcine Reproductive and Respiratory Syndrome Virus ({PRRSV}) in Pigs},\n  journal = {Vaccines},\n  volume = {14},\n  number = {12},\n  pages = {1045},\n  year = {2026},\n  doi = {10.3390/vaccines14121045}\n}"
+  },
+  {
     "key": "duhan2026ampvtargeted",
     "title": "Genomic Characterization of Avian Metapneumovirus Subtypes A and B in United States Poultry by Targeted Amplicon Sequencing",
     "authors": "Duhan, N.*, Selim, M. H., Kada, P., Luqman, M., Temeeyasen, G., Radhakrishnan, J., Sharafeldin, T. A., and Mor, S.*",
