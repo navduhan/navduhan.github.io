@@ -6,13 +6,26 @@ function renderAuthorsWithHighlight(authors) {
   const parts = authors.split(/(Duhan,\s*N\.[\*\$]*)/g);
   return parts.map((part, idx) =>
     /^Duhan,\s*N\./.test(part) ? (
-      <strong key={idx} className="text-slate-900 font-bold underline decoration-sky-300 underline-offset-2">
+      <strong key={idx} className="text-[#0F172A] font-semibold">
         {part}
       </strong>
     ) : (
       <span key={idx}>{part}</span>
     )
   );
+}
+
+function formatVolumePages(pub) {
+  if (!pub.volume && !pub.pages) return "";
+  let out = "";
+  if (pub.volume) {
+    out += `, ${pub.volume}`;
+    if (pub.issue) out += `(${pub.issue})`;
+  }
+  if (pub.pages) {
+    out += pub.volume ? `:${pub.pages}` : `, ${pub.pages}`;
+  }
+  return out;
 }
 
 export default function PublicationsList({ publications }) {
@@ -22,9 +35,9 @@ export default function PublicationsList({ publications }) {
 
   const categories = [
     { id: "all", label: `All (${publications.length})` },
-    { id: "ai", label: `AI & ML (${publications.filter((p) => p.category === "ai").length})` },
-    { id: "interactome", label: `Interactomics (${publications.filter((p) => p.category === "interactome").length})` },
     { id: "genomics", label: `Genomics & Multi-Omics (${publications.filter((p) => p.category === "genomics").length})` },
+    { id: "interactome", label: `Interaction Networks (${publications.filter((p) => p.category === "interactome").length})` },
+    { id: "ai", label: `Machine Learning (${publications.filter((p) => p.category === "ai").length})` },
     { id: "viral", label: `Viral Genomics (${publications.filter((p) => p.category === "viral").length})` },
   ];
 
@@ -44,51 +57,23 @@ export default function PublicationsList({ publications }) {
   const copyBibtex = (key, bibtex) => {
     navigator.clipboard.writeText(bibtex);
     setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2500);
-  };
-
-  const getCategoryBadge = (cat) => {
-    if (cat === "viral") {
-      return (
-        <span className="px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 text-[11px] font-mono border border-cyan-200">
-          Viral Genomics
-        </span>
-      );
-    }
-    if (cat === "ai") {
-      return (
-        <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-mono border border-indigo-200">
-          AI / ML
-        </span>
-      );
-    }
-    if (cat === "interactome") {
-      return (
-        <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-mono border border-emerald-200">
-          Interactomics
-        </span>
-      );
-    }
-    return (
-      <span className="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-mono border border-sky-200">
-        Genomics &amp; Multi-Omics
-      </span>
-    );
+    setTimeout(() => setCopiedKey(null), 2000);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Search and Filters */}
-      <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
-        <div className="flex flex-wrap gap-2">
+    <div className="space-y-5">
+      {/* Filter & Search Bar */}
+      <div className="flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
+        <div className="flex flex-wrap gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setFilter(cat.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`px-3 py-1.5 rounded-[5px] text-[13px] font-medium transition-colors cursor-pointer ${
                 filter === cat.id
-                  ? "bg-sky-600 text-white shadow-sm"
-                  : "bg-white hover:bg-sky-50 text-slate-700 border border-sky-200"
+                  ? "bg-[#2980B9] text-white"
+                  : "bg-white text-[#334155] border border-[#CBD5E1] hover:bg-[#F8FAFC]"
               }`}
             >
               {cat.label}
@@ -96,120 +81,96 @@ export default function PublicationsList({ publications }) {
           ))}
         </div>
 
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Search title, journal, DOI, year..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full lg:w-68 pl-9 pr-3 py-1.5 text-xs font-mono rounded-lg border border-sky-200 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-          />
-          <svg
-            className="w-4 h-4 text-slate-400 absolute left-2.5 top-2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
+        <input
+          type="text"
+          placeholder="Filter by title, author, journal, DOI, year..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full lg:w-72 px-3 py-1.5 text-[13px] rounded-[5px] border border-[#CBD5E1] bg-white text-[#0F172A] placeholder:text-[#64748B]"
+        />
       </div>
 
-      {/* Publications Count & Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500">
+      {/* Count & Author Footnote */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-[#475569]">
         <span>
-          Showing <span className="font-bold text-sky-800 font-mono-nums">{filtered.length}</span> of{" "}
-          {publications.length} works
+          Showing <strong className="text-[#0F172A] font-mono-nums">{filtered.length}</strong> of{" "}
+          {publications.length} publications
         </span>
-        <span className="text-[11px] text-slate-400">
-          * Corresponding author &bull; $ Equal contribution
+        <span className="font-mono text-[12px]">
+          * Corresponding author &middot; $ Equal contribution
         </span>
       </div>
 
-      {/* Publications Cards */}
-      <div className="space-y-4">
-        {filtered.map((pub, index) => (
-          <div key={pub.key} className="card-colorful p-6 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[11px] font-mono text-slate-400 font-bold">
-                  #{publications.length - publications.indexOf(pub)}
-                </span>
-                <span className="px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-mono font-bold">
-                  {pub.year}
-                </span>
-                <span className="text-xs font-mono text-slate-700 font-semibold italic">{pub.journal}</span>
-                {getCategoryBadge(pub.category)}
-                {pub.roleBadge && (
-                  <span className="px-2 py-0.5 rounded bg-amber-50 text-[#e65100] text-[11px] font-mono font-bold border border-amber-200">
-                    {pub.roleBadge}
-                  </span>
-                )}
+      {/* Clean Numbered Academic Bibliography */}
+      <div className="academic-card divide-y divide-[#E2E8F0]">
+        {filtered.map((pub) => {
+          const itemNumber = publications.length - publications.indexOf(pub);
+          const hasValidDoi = Boolean(pub.doi && /^10\.\d{4,9}\//.test(pub.doi));
+          const primaryHref = hasValidDoi ? `https://doi.org/${pub.doi}` : pub.url;
+
+          return (
+            <div key={pub.key} className="p-4 sm:p-5 flex gap-3.5 items-start">
+              <span className="font-mono text-[13px] text-[#475569] font-medium pt-0.5 w-7 shrink-0 text-right">
+                {itemNumber}.
+              </span>
+
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <h3 className="text-[15.5px] font-semibold text-[#0F172A] leading-snug">
+                  {primaryHref ? (
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#2980B9] transition-colors text-decoration-none text-current"
+                    >
+                      {pub.title}
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
+                </h3>
+
+                <p className="text-[14px] text-[#334155] leading-relaxed">
+                  {renderAuthorsWithHighlight(pub.authors)} ({pub.year}).{" "}
+                  <em className="text-[#0F172A]">{pub.journal}</em>
+                  {formatVolumePages(pub)}.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-1 text-[12.5px]">
+                  {hasValidDoi ? (
+                    <a
+                      href={`https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono academic-link"
+                    >
+                      DOI: {pub.doi}
+                    </a>
+                  ) : (
+                    pub.url && (
+                      <a
+                        href={pub.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="academic-link"
+                      >
+                        {pub.externalLabel || "Publisher Record"} &#8599;
+                      </a>
+                    )
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => copyBibtex(pub.key, pub.bibtex)}
+                    className="font-mono text-[12px] text-[#475569] hover:text-[#2980B9] cursor-pointer transition-colors"
+                  >
+                    {copiedKey === pub.key ? "[BibTeX Copied]" : "[Copy BibTeX]"}
+                  </button>
+                </div>
               </div>
-
-              <button
-                onClick={() => copyBibtex(pub.key, pub.bibtex)}
-                className={`text-xs font-mono px-2.5 py-1 rounded border transition shrink-0 ${
-                  copiedKey === pub.key
-                    ? "bg-emerald-500 text-white border-emerald-500 font-bold"
-                    : "bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200"
-                }`}
-              >
-                {copiedKey === pub.key ? "✓ Copied!" : "[Copy BibTeX]"}
-              </button>
             </div>
-
-            <h3 className="font-display font-bold text-slate-900 text-lg leading-snug">
-              {pub.url ? (
-                <a
-                  href={pub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-sky-700 transition text-decoration-none text-current"
-                >
-                  {pub.title}
-                </a>
-              ) : (
-                pub.title
-              )}
-            </h3>
-
-            <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
-              {renderAuthorsWithHighlight(pub.authors)}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono pt-1 text-slate-500">
-              {pub.doi && (
-                <a
-                  href={`https://doi.org/${pub.doi}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-sky-700 hover:underline"
-                >
-                  DOI: {pub.doi}
-                </a>
-              )}
-              {pub.url && (
-                <a
-                  href={pub.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sky-700 font-semibold hover:underline inline-flex items-center gap-1"
-                >
-                  <span>Open Article</span>
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                    />
-                  </svg>
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

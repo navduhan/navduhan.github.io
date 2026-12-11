@@ -2,30 +2,24 @@ import articles from "@/data/blog.json";
 import BlogClient from "@/components/BlogClient";
 
 export const metadata = {
-  title: "Bioinformatics Blog & Technical Guides — Dr. Naveen Duhan",
-  description: "Comprehensive technical guides on viral quasispecies (iSNVs), Nextflow DSL2 metagenomics pipelines, protein language models (deepNEC 2.0), and splice-aware RNA-Seq.",
+  title: "Technical Notes",
+  description:
+    "Methodological notes on intra-host viral variant calling, modular Nextflow DSL2 workflows, protein sequence classification, and bulk RNA-seq generalized linear models.",
 };
 
 export default function BlogPage() {
   return (
-    <main className="max-w-6xl mx-auto px-6 py-12 space-y-12">
-      {/* Page Header */}
-      <div className="space-y-4 border-b border-sky-100 pb-8">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
-          <span className="w-2.5 h-1 rounded bg-sky-500" />
-          Technical Writing &bull; Methodological Guides &bull; Reproducible Workflows
-        </div>
-        <h1 className="text-3xl md:text-5xl font-display font-extrabold text-slate-900 tracking-tight">
-          Bioinformatics Insights &amp; Technical Guides
+    <main className="max-w-5xl mx-auto px-5 py-10 md:py-12 space-y-8">
+      <header className="space-y-2.5 border-b border-[#E2E8F0] pb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+          Technical Notes &amp; Tutorials
         </h1>
-        <p className="text-base md:text-lg text-slate-600 max-w-4xl leading-relaxed">
-          Comprehensive, production-tested deep dives into intra-host viral quasispecies calling, Nextflow DSL2
-          pipeline architecture, protein language models for enzyme classification, and rigorous statistical
-          modeling in high-throughput transcriptomics.
+        <p className="text-[15px] text-[#334155] max-w-3xl leading-relaxed">
+          Methodological notes and code examples covering sub-consensus viral variant filtering, containerized Nextflow
+          DSL2 pipelines, hierarchical enzyme classification, and count-based RNA-seq modeling.
         </p>
-      </div>
+      </header>
 
-      {/* Interactive Blog Listing Component */}
       <BlogClient articles={articles} />
     </main>
   );

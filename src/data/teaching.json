@@ -1,7 +1,7 @@
 {
   "philosophy": {
-    "title": "Pedagogical Philosophy & Educational Vision",
-    "summary": "Teaching computational methods as instruments for biological reasoning—connecting experimental questions with reproducible analysis, critical evaluation of model limits, and command-line autonomy across undergraduate and graduate training.",
+    "title": "Teaching Approach",
+    "summary": "Computational biology courses are most effective when students connect biological questions directly to statistical assumptions, command-line workflows, and clear boundaries between computational predictions and experimental evidence.",
     "pillars": [
       {
         "title": "Biological Reasoning & Critical Interpretation",

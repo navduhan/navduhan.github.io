@@ -1,18 +1,12 @@
 import "@/styles/globals.css";
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import profile from "@/data/profile.json";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space",
   display: "swap",
 });
 
@@ -25,41 +19,39 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL("https://naveenduhan.com"),
   title: {
-    default: "Dr. Naveen Duhan — Computational Biologist & Bioinformatician",
-    template: "%s | Dr. Naveen Duhan",
+    default: "Naveen Duhan, Ph.D. — Computational Biology",
+    template: "%s | Naveen Duhan, Ph.D.",
   },
   description:
-    "Academic portfolio of Dr. Naveen Duhan, Ph.D. — Computational Biologist developing reproducible genomics & multi-omics workflows, sequence-based machine learning models, interaction networks, and 29 open software tools and web servers used by 24,000+ researchers worldwide.",
+    "Naveen Duhan, Ph.D. — Computational biologist developing sequencing and multi-omics workflows, sequence-based machine learning methods for molecular function, biological interaction networks, and public bioinformatics software and databases.",
   keywords: [
     "Naveen Duhan",
-    "Computational Biologist",
+    "Computational Biology",
     "Bioinformatics",
     "Multi-Omics",
+    "RNA-Seq",
     "Machine Learning in Genomics",
-    "Protein Language Models",
     "Host-Pathogen Interactomics",
-    "Systems Biology",
-    "Nextflow",
     "pySeqRNA",
     "deepNEC",
     "PRGminer",
     "AtSubP-2.0",
     "RSLpred2",
-    "deepHPI",
+    "MetaNextViro",
   ],
   authors: [{ name: "Naveen Duhan, Ph.D.", url: "https://naveenduhan.com" }],
   openGraph: {
-    title: "Dr. Naveen Duhan — Computational Biologist & Bioinformatician",
+    title: "Naveen Duhan, Ph.D. — Computational Biology",
     description:
-      "Computational genomics, machine learning for molecular function, systems biology networks, and 10 software tools + 19 web resources serving 24,000+ researchers across 140+ countries.",
+      "Computational genomics and multi-omics workflows, machine learning for protein and gene function, molecular interaction networks, and open bioinformatics software and databases.",
     url: "https://naveenduhan.com",
-    siteName: "Dr. Naveen Duhan",
+    siteName: "Naveen Duhan, Ph.D.",
     images: [
       {
         url: "/naveen_duhan_portrait.png",
         width: 512,
         height: 512,
-        alt: "Dr. Naveen Duhan",
+        alt: "Naveen Duhan, Ph.D.",
       },
     ],
     locale: "en_US",
@@ -67,9 +59,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Dr. Naveen Duhan — Computational Biologist & Bioinformatician",
+    title: "Naveen Duhan, Ph.D. — Computational Biology",
     description:
-      "Genomics & multi-omics workflows, deep learning predictors, interaction networks, and open bioinformatics infrastructure.",
+      "Sequencing and multi-omics workflows, machine learning for molecular function, interaction networks, and bioinformatics software and databases.",
     images: ["/naveen_duhan_portrait.png"],
   },
   icons: {
@@ -111,15 +103,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="font-sans antialiased text-slate-900 bg-[#f3f8fd] selection:bg-sky-200 selection:text-sky-950">
+      <body className="font-sans antialiased text-[#1E293B] bg-white selection:bg-[#D6EAF8] selection:text-[#0F2744] flex flex-col min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <Navbar />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>

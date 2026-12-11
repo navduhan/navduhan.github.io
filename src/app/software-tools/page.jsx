@@ -3,110 +3,101 @@ import PipelineTerminal from "@/components/PipelineTerminal";
 import WebServersCatalog from "@/components/WebServersCatalog";
 
 export const metadata = {
-  title: "Software & Web Servers — Dr. Naveen Duhan",
+  title: "Software & Databases",
   description:
-    "10 open-source bioinformatics software packages (Nextflow DSL2, Python CLIs, deep learning & protein language models) and 19 deployed web servers accessed by 24,000+ researchers in 140+ countries.",
+    "Open-source bioinformatics Python packages, Nextflow DSL2 workflows, biological databases, and web prediction servers developed by Naveen Duhan.",
 };
 
 export default function SoftwareToolsPage() {
   return (
-    <main className="max-w-6xl mx-auto px-6 py-12 space-y-14">
+    <main className="max-w-5xl mx-auto px-5 py-10 md:py-12 space-y-12">
       {/* Page Header */}
-      <div className="space-y-3 border-b border-sky-100 pb-6">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-800">
-          <span className="w-2.5 h-1 rounded bg-sky-500" />
-          Open Bio-Computing &bull; {tools.packages.length} Software Tools &bull; {tools.webServers.length} Deployed Web Resources
-        </div>
-        <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-900">
-          Software Architecture &amp; Web Infrastructure
+      <header className="space-y-3 border-b border-[#E2E8F0] pb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
+          Software &amp; Databases
         </h1>
-        <p className="text-slate-600 max-w-3xl leading-relaxed">
-          I engineer reproducible computational workflows, open-source Python packages, curated databases, and public
-          prediction servers accessed by more than 24,000 researchers across 140+ countries.
+        <p className="text-[15.5px] text-[#334155] max-w-3xl leading-relaxed">
+          Open-source command-line packages, containerized Nextflow workflows, curated genomic and host–pathogen
+          databases, and web prediction servers.
         </p>
-      </div>
+      </header>
 
-      {/* Production CLI & Nextflow Pipeline Terminal */}
+      {/* Command-Line Quick Start Examples (PySeqRNA light code-box style) */}
       <PipelineTerminal />
 
-      {/* Software Packages Catalog (10 Packages) */}
-      <div className="space-y-6 pt-2">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-sky-100 pb-3">
-          <div>
-            <h2 className="text-2xl font-display font-bold text-slate-900">
-              Open-Source Software Packages &amp; Workflows ({tools.packages.length})
-            </h2>
-            <p className="text-xs text-slate-500 font-mono mt-1">
-              Nextflow DSL2 pipelines, Python CLI packages, Zenodo-checksummed models &amp; protein language model tools
-            </p>
-          </div>
-          <div className="text-xs font-mono text-slate-500">
-            Distributed via <span className="text-sky-700 font-bold">GitHub &bull; PyPI &bull; Zenodo</span>
-          </div>
+      {/* Open-Source Software Packages (2-column grid matching PySeqRNA cards) */}
+      <section className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-2.5">
+          <h2 className="text-xl font-bold text-[#0F172A]">
+            Open-Source Software Packages ({tools.packages.length})
+          </h2>
+          <span className="text-[13px] font-mono text-[#475569]">
+            GitHub &middot; Zenodo &middot; Bioconda / PyPI
+          </span>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-4">
           {tools.packages.map((pkg) => (
-            <div key={pkg.name} className="card-colorful p-6 space-y-3.5 flex flex-col justify-between">
-              <div className="space-y-2">
-                <div className="flex justify-between items-start gap-2">
-                  <span className="px-2.5 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-mono font-bold">
-                    {pkg.type}
-                  </span>
-                  <span className="text-xs font-mono text-slate-400">{pkg.version}</span>
+            <div key={pkg.name} className="academic-card p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-[16px] font-bold text-[#0F172A]">
+                    {pkg.name}
+                  </h3>
+                  <span className="mono-pill shrink-0">{pkg.type}</span>
                 </div>
-                <h3 className="font-display font-bold text-slate-900 text-lg">
-                  {pkg.name}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-[14px] text-[#334155] leading-relaxed">
                   {pkg.summary}
                 </p>
-              </div>
-
-              <div className="space-y-2 pt-3 border-t border-slate-100 font-mono text-xs">
-                <div className="text-sky-700 font-semibold text-[11px] truncate">
+                <div className="text-[12.5px] font-mono text-[#475569]">
                   {pkg.stack}
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-slate-500 pt-1">
-                  <div className="flex items-center gap-3">
+              </div>
+
+              <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={pkg.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="academic-link"
+                  >
+                    GitHub &#8599;
+                  </a>
+                  {pkg.webserver && (
                     <a
-                      href={pkg.github}
+                      href={pkg.webserver}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sky-600 hover:text-sky-800 font-bold hover:underline"
+                      className="academic-link"
                     >
-                      GitHub &rarr;
-                    </a>
-                    {pkg.webserver && (
-                      <a
-                        href={pkg.webserver}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-teal-700 hover:text-teal-900 font-bold hover:underline"
-                      >
-                        Web Server &rarr;
-                      </a>
-                    )}
-                  </div>
-                  {pkg.doi && (
-                    <a
-                      href={`https://doi.org/${pkg.doi}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[10px] text-slate-500 hover:text-sky-700 hover:underline"
-                    >
-                      DOI: {pkg.doi}
+                      Web Server &#8599;
                     </a>
                   )}
                 </div>
+
+                {pkg.doi && pkg.doi.startsWith("10.") && (
+                  <a
+                    href={`https://doi.org/${pkg.doi}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[12px] font-mono text-[#475569] hover:text-[#2980B9] hover:underline"
+                    title={pkg.doiLabel || "DOI"}
+                  >
+                    {pkg.doiLabel ? `${pkg.doiLabel}: ` : "DOI: "}
+                    {pkg.doi}
+                  </a>
+                )}
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Authoritative 19 Deployed Web Servers Catalog */}
-      <WebServersCatalog webServers={tools.webServers} />
+      {/* Biological Databases & Web Servers */}
+      <div id="databases" className="scroll-mt-20">
+        <WebServersCatalog webServers={tools.webServers} />
+      </div>
     </main>
   );
 }

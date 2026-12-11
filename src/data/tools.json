@@ -4,7 +4,7 @@
       "name": "MetaNextViro",
       "version": "Nextflow DSL2",
       "type": "Workflow Pipeline",
-      "stack": "Nextflow DSL2 • Docker • Singularity • SLURM",
+      "stack": "Nextflow DSL2 · Docker · Singularity · SLURM",
       "summary": "Modular Nextflow pipeline for virus identification and metagenomic analysis, including assembly, taxonomic classification, viral genome quality assessment, coverage analysis, and interactive reporting across local, containerized, and HPC environments.",
       "github": "https://github.com/navduhan/metanextviro",
       "doi": null
@@ -13,16 +13,17 @@
       "name": "PyVirSeq",
       "version": "Python CLI",
       "type": "Python Package & CLI",
-      "stack": "Python • Biopython • Amplicon & Virome • SLURM",
+      "stack": "Python · Biopython · Amplicon & Virome · SLURM",
       "summary": "Python package for viral read classification, reference-guided consensus generation, amplicon sequencing, genome reconstruction, and open-ended virome discovery, with local and SLURM execution support.",
       "github": "https://github.com/navduhan/pyvirseq",
-      "doi": "10.3389/fcimb.2026.1882507"
+      "doi": "10.3389/fcimb.2026.1882507",
+      "doiLabel": "Publication DOI"
     },
     {
       "name": "SegVira",
       "version": "In Development",
       "type": "Segmented Viral Genomics",
-      "stack": "Python • Consensus Assembly • Variant Reporting",
+      "stack": "Python · Consensus Assembly · Variant Reporting",
       "summary": "Python package in active development for assembly and sequence analysis of segmented RNA viruses, featuring read-supported consensus generation, sequence quality assessment, and coverage and variant reporting.",
       "github": "https://github.com/navduhan",
       "doi": null
@@ -31,17 +32,18 @@
       "name": "PRGminer",
       "version": "v1.0.0",
       "type": "Deep Learning Classifier",
-      "stack": "Python • Deep Neural Networks • Web Server",
+      "stack": "Python · Deep Neural Networks · Web Server",
       "summary": "Deep learning Python package for predicting and classifying plant resistance genes into eight functional categories from protein sequences; also deployed as an interactive web server at kaabil.net/prgminer.",
       "github": "https://github.com/navduhan/PRGminer",
       "doi": "10.3389/fpls.2025.1411525",
-      "webserver": "https://kaabil.net/prgminer"
+      "webserver": "https://kaabil.net/prgminer",
+      "doiLabel": "Publication DOI"
     },
     {
       "name": "CodonAdaptPy",
       "version": "Python Package",
       "type": "Molecular Evolution",
-      "stack": "Python • Codon Usage • Phylogenetics • SciPy",
+      "stack": "Python · Codon Usage · Phylogenetics · SciPy",
       "summary": "Python package for coding-sequence validation, codon-usage and host-adaptation analysis, molecular-evolution diagnostics, phylogenetics, and constrained codon optimization.",
       "github": "https://github.com/navduhan/CodonAdaptPy",
       "doi": null
@@ -50,8 +52,8 @@
       "name": "miPyRNA",
       "version": "Python Suite",
       "type": "Small RNA Analysis",
-      "stack": "Python • Bowtie • ViennaRNA • 100+ Users",
-      "summary": "Automated Python package for small RNA sequencing data analysis, novel microRNA discovery, quantification, and target prediction. Used by 100+ researchers worldwide.",
+      "stack": "Python · Bowtie · ViennaRNA · Small RNA-Seq",
+      "summary": "Automated Python package for small RNA sequencing data analysis, novel microRNA discovery, expression quantification, and target prediction.",
       "github": "https://github.com/navduhan/mipyrna",
       "doi": null
     },
@@ -59,8 +61,8 @@
       "name": "SNVguru",
       "version": "Python Package",
       "type": "Variant Analysis",
-      "stack": "Python • Variant Annotation • 50+ Groups",
-      "summary": "Automated Python package for single nucleotide variation (SNV) detection and functional annotation across genomic datasets. Adopted by 50+ research groups worldwide.",
+      "stack": "Python · Variant Calling · Functional Annotation",
+      "summary": "Automated Python package for single-nucleotide variation (SNV) detection, filtering, and functional annotation across genomic datasets.",
       "github": "https://github.com/usubioinfo/snvguru",
       "doi": null
     },
@@ -68,30 +70,33 @@
       "name": "pySeqRNA",
       "version": "Python Package",
       "type": "Transcriptomics Suite",
-      "stack": "Python • STAR • DESeq2 • 500+ Users",
-      "summary": "Automated end-to-end Python package for next-generation RNA sequencing data analysis from quality control and alignment to differential expression and pathway enrichment, with full documentation used by 500+ users.",
+      "stack": "Python · HISAT2 / STAR · Gene & Gene-Group GLM · Enrichment",
+      "summary": "Integrated Python workflow for bulk RNA-seq data analysis from read quality control and spliced alignment to gene and multimap gene-group quantification, differential expression, co-expression clustering, and functional enrichment.",
       "github": "https://github.com/navduhan/pyseqrna",
-      "doi": "10.7490/f1000research.1118314.1"
+      "doi": "10.7490/f1000research.1118314.1",
+      "doiLabel": "F1000Research DOI"
     },
     {
       "name": "MINpred v1.0.0",
       "version": "v1.0.0",
       "type": "Deep Learning / Zenodo",
-      "stack": "Python • TensorFlow Lite • Checksummed Zenodo Models",
+      "stack": "Python · TensorFlow Lite · Zenodo Models",
       "summary": "Alignment-free, four-phase deep learning package for ten-class nitrogen mineralization enzyme and EC prediction, using checksum-verified TFLite models archived on Zenodo.",
       "github": "https://github.com/usubioinfo/minpred",
       "doi": "10.5281/zenodo.21897103",
-      "webserver": "https://kaabil.net/minpred"
+      "webserver": "https://kaabil.net/minpred",
+      "doiLabel": "Zenodo Archive"
     },
     {
       "name": "deepNEC 2.0",
       "version": "v2.0.2",
       "type": "Protein Language Model",
-      "stack": "Python • PyTorch • Protein LLM • ReadTheDocs",
-      "summary": "Alignment-free protein language model for hierarchical enzyme and EC classification across ten nitrogen-metabolism pathways and 24 terminal outputs, building on deepNEC (Briefings in Bioinformatics).",
+      "stack": "Python · PyTorch · Protein Language Models",
+      "summary": "Alignment-free protein sequence classifier for hierarchical enzyme and EC prediction across ten nitrogen-metabolism pathways and 24 terminal outputs, extending deepNEC (Briefings in Bioinformatics, 2022).",
       "github": "https://github.com/usubioinfo/deepnec-2.0",
       "doi": "10.1093/bib/bbac071",
-      "webserver": "https://kaabil.net/deepnec-2.0"
+      "webserver": "https://kaabil.net/deepnec-2.0",
+      "doiLabel": "deepNEC (2022) DOI"
     }
   ],
   "webServers": [
